@@ -64,7 +64,7 @@ Architecture: §6, §7, §19.
 Architecture: §1, §11, INTEGRATIONS.md. **Every result goes into DECISIONS.md or OPEN-QUESTIONS.md with a transaction hash.** Run with `NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"`.
 
 - [ ] **P1.1 Keys.**
-  - `scripts/keys-new.ts` creates **owner** (hybrid), **agent account** (hybrid; its secp256k1 authenticator key is generated separately and will be published), **relayer** (hybrid), **receipt key** (ML-DSA-87 only), **agent KEM** (ML-KEM-1024).
+  - `scripts/keys-new.ts` creates **owner** (hybrid), **agent account A** (hybrid; its secp256k1 half = **K1**, published; its ML-DSA half stays with the owner scripts), **K2** (ed25519 linked key, published), **relayer** (hybrid), **receipt key** (ML-DSA-87 only), **agent KEM** (ML-KEM-1024).
   - Write them to `.secrets/*.json` (0600) and print **addresses only**.
 - [ ] **P1.2 Funding.** Ask the owner for one consolidated transfer from the main wallet. Budget: `docs/_local/LOCAL-NOTES.md` §Funds (600 QOR already at the funder account). Then `scripts/fund.ts` distributes from the Kavach funder:
   | Account | QOR |
@@ -78,10 +78,11 @@ Architecture: §1, §11, INTEGRATIONS.md. **Every result goes into DECISIONS.md 
   Get fUSD from the fest faucet for the owner (dashboard: owner to do, or the faucet API if one exists 🧪).
 - [ ] **P1.3 Register keys.** PQC key (proof of possession) for owner, agent account and relayer; KEM key for the agent account (`msg.pqc.registerKemKey`, ML-KEM-1024). Evidence: 4 transactions.
 - [ ] **P1.4 Spike S1, link + rule.**
-  - Owner links the agent secp256k1 key to the **agent account** with `permissions:['evm']`, `expiryUnix = now + 26h`.
+  - Agent account A (hybrid; its classical key = **K1**). Owner script holds A's keys and links a separate ed25519 key **K2** to A with `permissions:['evm']`, `expiryUnix = now + 26h`, possession proof from `signAuthenticatorLinkEd25519`.
   - Spending rule: `{id:'agent', enabled:true, per_tx_limit:'1', daily_limit:'1', allowed_denoms:['uqor'], allowed_evm_calls:[<placeholder target>]}` (rule shape from docs; adjust after the treasury exists).
   - Check the possession proof with `signAuthenticatorLinkSecp256k1`.
   - Acceptance: `GET /qorechain/abstractaccount/v1/accounts/{agentAcct}` shows `authenticators_count 1`.
+- [ ] **P1.4b Spike S1b, scoped window.** `openEvmWindowMsg({sender: A, blocks: 600, maxTxs: 3, maxValue: '2000000', allowedTargets:[<dummy contract>]})` signed hybrid by A. Then K1 sends: one call to the target (expect OK), one to another address (expect window rejection; record `classifyEvmWindowRejection` output). Read `/qorechain/pqc/v1/evm_window/{A}`.
 - [ ] **P1.5 Spike S2, execute via relayer.**
   - Build `executeEvmMsg` (nonce from `auth_nonce`) for a harmless call (`eth` call to a view through a dummy contract, or a 0-value transfer to self).
   - The relayer broadcasts it. Record whether a failure appears as `abstractaccount_execution_failed` inside code 0.
@@ -120,6 +121,7 @@ Architecture: §9.1. Patterns from our drill-entry vault, https://github.com/Abh
   - Fund it: 150 QOR + fUSD.
   - Owner then opens a **scoped** window for owner ops (targets: treasury).
   - Evidence: deploy transaction, `eth_getCode` size.
+- [ ] **P2.5a Agent window.** Owner (A's ML-DSA half) opens A's production window: `allowedTargets=[treasury]`, `maxTxs=200`, `maxValue=20 QOR`, `blocks=17280`. Re-open daily before expiry (sentinel alert). Evidence: window tx + REST window read.
 - [ ] **P2.5 Final rule.** Re-run the link or rule update with `allowed_evm_calls: ["0x<treasury>/0x<pay selector>"]` and limits sized to the demo (per-tx 1 uqor since `pay` moves contract funds, not account funds; the value cap is enforced in the treasury).
   - Record the rule JSON in DECISIONS.
   - Acceptance: `GET …/accounts/{agentAcct}` shows the rule.
@@ -175,7 +177,9 @@ DATA-MODEL.md, API.md.
   - (T-L6) native send → code 10
   - (T-M1) forged mandate → `BadSignature`
   - (T-M2) replayed mandate → `ReplayedNonce`
-  - (T-W1) call outside the agent window
+  - (T-W1) K1 calls fUSD.transfer → window target refusal
+  - (T-W2) K1 sends QOR value to itself → window refusal
+  - (T-W3) K1 after `maxTxs` reached on a 2-tx test window → refusal
   - (T-K1) published key tries to link a new key → refused (not delegable)
 - [ ] **P6.3 Mandate refusals off chain:** each `M-*` code exercised with a logged envelope hash.
 - [ ] **P6.4 Model runs:** the weak model fooled by an injected invoice → broadcast → treasury reverts `NotInMandate` (the headline transaction).

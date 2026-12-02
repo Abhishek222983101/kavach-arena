@@ -26,7 +26,7 @@ last_updated: 2026-12-02
 | Agent EVM call | `executeEvmMsg({relayer, account, scheme, pubkey, signature, to, value, data, gasLimit, nonce})` | authorization = `sha256("qorechain-evm-auth-v1" ‖ chainId ‖ account ‖ pubkey ‖ to ‖ value ‖ data ‖ nonce)` (docs); nonce from `GET /qorechain/abstractaccount/v1/auth_nonce/{address}/{pubkey_hex}` |
 | Agent native send (attack demo) | `executeCosmosMsg({relayer, account, scheme, pubkey, signature, to, amount:'100uqor', nonce})` | expect code 10 |
 | Revoke | `revokeAuthenticatorMsg` | owner root key only |
-| Windows | `openEvmWindowMsg(params & {validators?, stakingValidators?, ibcReceivers?})` | scoped window refuses contract creation: deploy unscoped first |
+| Windows | `openEvmWindowMsg({sender, blocks ≤17280, maxTxs ≤1000, maxValue (uqor incl. fees), nativeOnly?, allowedTargets? ≤16} & {validators?, stakingValidators?, ibcReceivers?})`; `classifyEvmWindowRejection` from `@qorechain/evm/window` | `allowedTargets` refuses contract creation: deploy from the owner with an unscoped window first |
 | AMM | `msg.amm.swapExactIn` | owner swap fUSD↔QOR (P1.6 decides) |
 | Execution result | event `abstractaccount_execution_failed` (attr `account`) or response `success=false` inside a code-0 transaction | always classify; never trust code 0 alone |
 

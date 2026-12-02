@@ -27,6 +27,7 @@ Status legend: ⬜ planned · ✅ test or transaction exists (filled during buil
 | T14 | Malicious model output | inject HTML/JS into the UI | escaped rendering; no markdown links; CSP | e2e test ⬜ | none |
 | T15 | DB tampering | rewrite history | receipts hash-chained + ML-DSA-signed; transactions on chain are the truth | verifyChain test ⬜ | availability only |
 | T16 | Front-running `setMandate` | submit someone's signed mandate first | harmless: same content; nonce ordering | design | none |
+| T18 | Holder of K1 (published classical key) | spam `Treasury.pay` inside the window to burn the agent account's QOR on fees, or exhaust `maxTxs` | window `maxValue` caps total fees; `maxTxs` caps count; treasury rejects non-mandate payments (still costs gas) | T-W3 ⬜ | griefing up to `maxValue` (20 QOR) per window; sentinel alerts; the agent falls back to the K2 relayer path |
 | T17 | Supply chain | malicious dependency | pinned lockfile, `pnpm audit`, gitleaks, minimal dependencies | CI ⬜ | residual |
 
 ## Out of scope
