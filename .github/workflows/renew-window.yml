@@ -1,0 +1,27 @@
+name: renew-window
+# The agent account's scoped EVM window lasts at most 17,280 blocks (about 28 h). This checks every 6 hours and renews it
+# (same scope: treasury only, 200 txs, 20 QOR of fees) only when fewer than 9,000 blocks remain.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+concurrency: { group: renew-window, cancel-in-progress: false }
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Renew the window if it is running low
+        env:
+          AGENT_MNEMONIC: ${{ secrets.AGENT_MNEMONIC }}
+          NODE_OPTIONS: --dns-result-order=ipv4first --no-network-family-autoselection
+        run: |
+          test -n "$AGENT_MNEMONIC"
+          mkdir -p .secrets && umask 177 && printf '%s' "$AGENT_MNEMONIC" > .secrets/agent.mnemonic
+          pnpm renew-window
+          rm -f .secrets/agent.mnemonic
