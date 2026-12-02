@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+<style>
+.t{font:600 18px system-ui,-apple-system,Segoe UI,sans-serif;fill:#1b1f24}
+.d{font:400 13px system-ui,-apple-system,Segoe UI,sans-serif;fill:#68707a}
+.c{font:600 13px ui-monospace,Menlo,monospace;fill:#d7263d}
+.lbl{font:600 14px ui-monospace,Menlo,monospace;fill:#fff}
+.box{fill:#fff;stroke:#dde3e0;stroke-width:2}
+.hit{animation:flash 8s infinite}
+@keyframes flash{0%,100%{stroke:#dde3e0}}
+</style>
+<rect width="1200" height="420" rx="20" fill="#f3f6f5"/>
+<text class="t" x="40" y="46">Every attack meets four layers on the chain. The model is none of them.</text>
+<!-- lane -->
+<line x1="150" y1="210" x2="1080" y2="210" stroke="#c9d3cf" stroke-width="3" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1s" repeatCount="indefinite"/></line>
+<!-- attacker -->
+<g><rect x="30" y="170" width="110" height="80" rx="14" fill="#1b1f24"/><text class="lbl" x="85" y="205" text-anchor="middle">attacker</text><text class="lbl" x="85" y="226" text-anchor="middle" style="font-size:11px;fill:#9fb3aa">K1 · K2 · prompts</text></g>
+<!-- layers -->
+<g id="L">
+<rect class="box" x="190" y="140" width="190" height="140" rx="16"/><text class="t" x="210" y="180">EVM window</text><text class="d" x="210" y="204">the node: treasury only</text><text class="d" x="210" y="224">count, value, expiry</text>
+<rect class="box" x="410" y="140" width="190" height="140" rx="16"/><text class="t" x="430" y="180">Account rule</text><text class="d" x="430" y="204">K2 may call only pay()</text><text class="d" x="430" y="224">1 uqor per call</text>
+<rect class="box" x="630" y="140" width="190" height="140" rx="16"/><text class="t" x="650" y="180">Treasury</text><text class="d" x="650" y="204">owner's payees, caps</text><text class="d" x="650" y="224">and budget</text>
+<rect class="box" x="850" y="140" width="190" height="140" rx="16"/><text class="t" x="870" y="180">Owner key</text><text class="d" x="870" y="204">ML-DSA-87 signature</text><text class="d" x="870" y="224">checked by pqcVerify</text>
+</g>
+<rect x="1060" y="170" width="110" height="80" rx="14" fill="#0b8a67"/><text class="lbl" x="1115" y="205" text-anchor="middle">funds</text><text class="lbl" x="1115" y="226" text-anchor="middle" style="font-size:12px">$0 stolen</text>
+<!-- packets: each stops at its layer, then a stamp shows -->
+<g>
+ <circle r="11" fill="#d7263d"><animate attributeName="cx" values="140;285;285" keyTimes="0;.12;1" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="210;210;210" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.18;.2;1" dur="8s" repeatCount="indefinite"/></circle>
+ <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.11;.13;.22;.24;1" dur="8s" repeatCount="indefinite"/><rect x="200" y="300" width="170" height="30" rx="6" fill="#fff" stroke="#d7263d" stroke-width="2.5"/><text class="c" x="285" y="320" text-anchor="middle">K1 · no transaction</text></g>
+ <circle r="11" fill="#d7263d" opacity="0"><animate attributeName="cx" values="140;140;505;505" keyTimes="0;.25;.4;1" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="210;210;210;210" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.24;.25;.44;.46;1" dur="8s" repeatCount="indefinite"/></circle>
+ <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.39;.41;.5;.52;1" dur="8s" repeatCount="indefinite"/><rect x="420" y="300" width="170" height="30" rx="6" fill="#fff" stroke="#d7263d" stroke-width="2.5"/><text class="c" x="505" y="320" text-anchor="middle">K2 send · code 10</text></g>
+ <circle r="11" fill="#d7263d" opacity="0"><animate attributeName="cx" values="140;140;725;725" keyTimes="0;.5;.68;1" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="210;210;210;210" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.49;.5;.72;.74;1" dur="8s" repeatCount="indefinite"/></circle>
+ <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.67;.69;.78;.8;1" dur="8s" repeatCount="indefinite"/><rect x="640" y="300" width="170" height="30" rx="6" fill="#fff" stroke="#d7263d" stroke-width="2.5"/><text class="c" x="725" y="320" text-anchor="middle">OverPerPayment</text></g>
+ <circle r="11" fill="#d7263d" opacity="0"><animate attributeName="cx" values="140;140;945;945" keyTimes="0;.76;.92;1" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="210;210;210;210" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.75;.76;.97;1" dur="8s" repeatCount="indefinite"/></circle>
+ <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.91;.93;.99;1" dur="8s" repeatCount="indefinite"/><rect x="860" y="300" width="170" height="30" rx="6" fill="#fff" stroke="#d7263d" stroke-width="2.5"/><text class="c" x="945" y="320" text-anchor="middle">forged · BadSignature</text></g>
+</g>
+<text class="d" x="40" y="390">Red dots are real attacks from the Arena. Each one stops at the layer named under it. Every stop is a transaction or a node refusal you can open.</text>
+</svg>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://youtu.be/P8EVEqjRRSk"><img src="assets/cover.png" alt="Kavach: rob this treasury. Watch the 2 minute demo" width="100%"></a>
+<img src="docs/media/banner.svg" alt="Kavach: rob this treasury. The chain refuses every attempt." width="100%">
 
 # Kavach
 
@@ -17,6 +17,10 @@
 ![Mutation](https://img.shields.io/badge/mutants_caught-35%2F35-0b8a67)
 ![Proof](https://img.shields.io/badge/proof_txs_rechecked-26%2F26-0b8a67)
 
+<a href="https://youtu.be/P8EVEqjRRSk"><img src="assets/cover.png" alt="Watch the 2:37 demo on YouTube" width="80%"></a>
+
+<sub>▶ Click to watch the 2:37 demo on YouTube</sub>
+
 [**Rob it**](https://kavach-arena.vercel.app/arena) · [**Live treasury**](https://kavach-arena.vercel.app/treasury) · [**Proof**](https://kavach-arena.vercel.app/proof) · [**Watch the video**](https://youtu.be/P8EVEqjRRSk)
 
 </div>
@@ -24,6 +28,8 @@
 ---
 
 ## In one minute
+
+<p align="center"><img src="docs/media/problem.gif" alt="The problem: agents with wallets keep getting talked out of money" width="80%"></p>
 
 | | |
 |---|---|
@@ -38,6 +44,10 @@
 <tr>
 <td width="50%"><b>Rob it with the published key</b><br><img src="docs/media/attack.gif" alt="An attack with the published key is refused by the account rule and the treasury"></td>
 <td width="50%"><b>Fool the model, the chain still says no</b><br><img src="docs/media/fooled.gif" alt="A fooled model proposes an over-cap payment and the treasury refuses it"></td>
+</tr>
+<tr>
+<td width="50%"><b>K1 never even becomes a transaction</b><br><img src="docs/media/k1.gif" alt="The classical key is refused at the node, no transaction exists"></td>
+<td width="50%"><b>The live treasury, read from the chain</b><br><img src="docs/media/treasury.gif" alt="Live treasury: mandate, window, spending rule, decisions"></td>
 </tr>
 <tr>
 <td colspan="2"><b>Every claim re-checks against the chain</b><br><img src="docs/media/proof.gif" alt="The proof page re-reads every transaction and verifies the receipt chain"></td>
@@ -56,6 +66,11 @@ Want to attack with your own tools? Both keys are on the Arena page and at [`/ap
 
 ## How it works
 
+<img src="docs/media/pipeline.svg" alt="Animated: four attacks each stopped at a different layer on the chain" width="100%">
+
+<details>
+<summary><b>Full flow diagram</b></summary>
+
 ```mermaid
 flowchart LR
   O[Owner<br/>offline ML-DSA-87 key] -- signed and sealed mandate --> A[Agent]
@@ -71,6 +86,8 @@ flowchart LR
   T --> X[Refused or paid]
   A --> RC[Signed receipt chain]
 ```
+
+</details>
 
 | Layer | Enforced by | What it stops | Refuses with |
 |---|---|---|---|

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+<defs>
+<radialGradient id="bg" cx="78%" cy="40%" r="90%"><stop offset="0" stop-color="#2fe0a3"/><stop offset=".4" stop-color="#15b585"/><stop offset=".75" stop-color="#0b8a67"/><stop offset="1" stop-color="#076b51"/></radialGradient>
+<style>
+.h{font:800 64px system-ui,-apple-system,Segoe UI,sans-serif;fill:#fff;letter-spacing:-2px}
+.s{font:500 22px system-ui,-apple-system,Segoe UI,sans-serif;fill:#eafff6}
+.m{font:600 15px ui-monospace,Menlo,monospace;fill:#fff}
+.st{font:700 40px ui-monospace,Menlo,monospace;fill:#d7263d;letter-spacing:4px}
+.w{opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stamp{opacity:0;transform-origin:930px 160px;animation:slam .5s cubic-bezier(.2,1.6,.4,1) 1.6s forwards, wob 3s ease-in-out 2.4s infinite}
+@keyframes slam{0%{opacity:0;transform:rotate(-9deg) scale(2.2)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+@keyframes wob{0%,100%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(-8deg) scale(1.03)}}
+.ring{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:2;transform-origin:930px 150px;animation:pulse 3s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.dot{animation:blink 1.4s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+</style></defs>
+<rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+<g transform="translate(60 0)">
+<text class="h w" x="0" y="118" style="animation-delay:.1s">Rob this</text>
+<text class="h w" x="0" y="186" style="animation-delay:.35s">treasury.</text>
+<text class="s w" x="0" y="232" style="animation-delay:.7s">The AI agent's keys are public. The chain refuses every attempt.</text>
+<g class="w" style="animation-delay:1s"><rect x="0" y="252" width="190" height="30" rx="15" fill="#fff" fill-opacity=".18"/><circle class="dot" cx="18" cy="267" r="5" fill="#fff"/><text class="m" x="32" y="272">stolen so far $0</text></g>
+</g>
+<circle class="ring" cx="930" cy="150" r="90"/><circle class="ring" cx="930" cy="150" r="90" style="animation-delay:1.5s"/>
+<path d="M930 50 860 75v45c0 50 30 85 70 102 40-17 70-52 70-102V75z" fill="#fff" fill-opacity=".9"/>
+<circle cx="930" cy="125" r="13" fill="#0b8a67"/><rect x="924" y="133" width="12" height="32" rx="4" fill="#0b8a67"/>
+<g class="stamp"><rect x="810" y="128" width="240" height="64" rx="10" fill="#fff" stroke="#d7263d" stroke-width="6"/><text class="st" x="930" y="174" text-anchor="middle">REFUSED</text></g>
+</svg>
