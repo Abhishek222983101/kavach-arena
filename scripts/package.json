@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@kavach/agent": "workspace:*",
     "@kavach/core": "workspace:*",
     "@kavach/guard": "workspace:*",
     "@noble/curves": "^2.4.0",

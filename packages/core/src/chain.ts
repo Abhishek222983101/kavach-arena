@@ -18,12 +18,12 @@ export const fmt = (u: bigint | number) => (Number(u) / 1e6).toFixed(6) + " QOR"
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Account = { name: string; acct: any; signer: any; address: string; evm: string; pqc: any; classicalKeyHex: string };
 
-export async function loadAccount(name: string): Promise<Account> {
-  const mnemonic = fs.readFileSync(path.join(SECRETS_DIR, `${name}.mnemonic`), "utf8").trim();
-  const acct = await deriveUnifiedAccount(mnemonic);
+export async function accountFromMnemonic(name: string, mnemonic: string): Promise<Account> {
+  const acct = await deriveUnifiedAccount(mnemonic.trim());
   const signer = await directSignerFromPrivateKey(fromHex(acct.privateKey), "qor");
   return { name, acct, signer, address: acct.cosmos, evm: acct.evm, pqc: acct.pqc, classicalKeyHex: acct.privateKey };
 }
+export const loadAccount = (name: string) => accountFromMnemonic(name, fs.readFileSync(path.join(SECRETS_DIR, `${name}.mnemonic`), "utf8"));
 
 export async function getJson(p: string): Promise<{ status: number; body: any }> {
   const r = await fetch(REST + p);

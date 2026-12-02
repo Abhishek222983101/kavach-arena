@@ -1,6 +1,6 @@
 // P3.4: K2 authorizations (relayed MsgExecuteEVM) and the classifier that turns any chain outcome into a stable verdict.
 import { ed25519 } from "@noble/curves/ed25519.js";
-import { executeEvmMsg, evmAuthSignBytesV2, evmAuthSignBytes, resolveEvmAuthDigestVersion, fetchAuthNonce } from "@qorechain/sdk";
+import { executeEvmMsg, executeCosmosMsg, cosmosAuthSignBytes, evmAuthSignBytesV2, evmAuthSignBytes, resolveEvmAuthDigestVersion, fetchAuthNonce } from "@qorechain/sdk";
 import { toFunctionSelector, type Hex } from "viem";
 
 export type K2ExecArgs = { rest: string; chainId: string; relayer: string; account: string; k2Seed: Uint8Array; k2Pubkey: Uint8Array; to: string; data: Hex; value?: string; gasLimit?: bigint };
@@ -14,6 +14,13 @@ export async function buildK2Execute(a: K2ExecArgs) {
   const digest = ver === "v2" ? evmAuthSignBytesV2({ ...input, gasLimit }) : evmAuthSignBytes(input);
   const signature = ed25519.sign(digest, a.k2Seed);
   return { nonce, msg: executeEvmMsg({ relayer: a.relayer, account: a.account, scheme: "ed25519", pubkey: a.k2Pubkey, signature, to: a.to, value: a.value ?? "0", data, gasLimit, nonce }) };
+}
+
+/** A K2-authorized native bank send (the key has permission evm only, so the chain refuses it with code 10). */
+export async function buildK2NativeSend(a: { rest: string; chainId: string; relayer: string; account: string; k2Seed: Uint8Array; k2Pubkey: Uint8Array; to: string; amount: string }) {
+  const nonce = (await fetchAuthNonce({ rest: a.rest, address: a.account, pubkey: a.k2Pubkey })).nonce;
+  const signature = ed25519.sign(cosmosAuthSignBytes({ chainId: a.chainId, account: a.account, pubkey: a.k2Pubkey, to: a.to, amount: a.amount, nonce }), a.k2Seed);
+  return { nonce, msg: executeCosmosMsg({ relayer: a.relayer, account: a.account, scheme: "ed25519", pubkey: a.k2Pubkey, signature, to: a.to, amount: a.amount, nonce }) };
 }
 
 export type Layer = "none" | "permission" | "rule" | "window" | "treasury" | "nonce" | "chain" | "unknown";

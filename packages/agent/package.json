@@ -5,5 +5,19 @@
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run --reporter=dot --passWithNoTests" }
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --reporter=dot --passWithNoTests"
+  },
+  "dependencies": {
+    "@kavach/core": "workspace:*",
+    "@kavach/guard": "workspace:*",
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "^0.7.1",
+    "viem": "2.57.20",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
 }
