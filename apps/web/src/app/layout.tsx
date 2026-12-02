@@ -11,6 +11,9 @@ const display = Instrument_Serif({ subsets: ["latin"], variable: "--font-display
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kavach-arena.vercel.app"),
+  openGraph: { title: "Kavach: a treasury anyone can try to rob", description: "Post-quantum spending firewall for AI agents on QoreChain. Try to rob it; every attempt is a real transaction and the chain refuses it.", images: [{ url: "/og.png", width: 1920, height: 1080 }], type: "website" },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   title: "Kavach: a treasury anyone can try to rob",
   description:
     "A post-quantum spending firewall for AI agents on QoreChain. The agent's keys are public; every attempt to rob it is a real transaction, refused by the chain.",
