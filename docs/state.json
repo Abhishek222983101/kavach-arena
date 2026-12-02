@@ -1,12 +1,12 @@
 {
   "project_name": "Kavach",
   "onboarded": true,
-  "stage": "P6-done",
-  "current_focus": "P7 UI, P8 ops, P9 ship",
+  "stage": "P9-nearly-done",
+  "current_focus": "owner: video, project page, make repo public, tag v1.0.0",
   "next_question": "Q1-Q4 spikes",
   "open_questions": 3,
   "assumptions": 4,
   "handoff_ready": false,
-  "last_session": "2026-12-02 P4-P6 done",
+  "last_session": "2026-12-02 P7-P9",
   "last_updated": "2026-12-02"
 }

@@ -6,6 +6,12 @@ last_updated:
 
 # SESSION-LOG
 
+## 2026-12-02 · P7 to P9
+- P7: UI built from the shell (landing, Arena with the refusal path, Treasury, Proof with live re-check and in-browser receipt verifier); axe clean; mobile and dark checked.
+- P8: deployed to Vercel after fixing a Node/ESM bundling failure; cron workflows, CI security jobs, CBOM, MCP endpoint, security fixes (client IP, cron auth, ws advisory). Cut: Telegram, Go verifier.
+- P9: README, AI_USAGE, cover image, submission block and video script written. Owner steps left: record the video, edit the project page, make the repo public, tag.
+
+
 ## 2026-12-02 · P4 to P6
 - P4: agent (Groq, strict tools, clamp, K1/K2 executor, signed receipts); honest model findings: Kavach prompt 0/10 fooled, prompt-only agent fooled 8/10 on the over-cap request.
 - P5: Neon schema, atomic rate limiter, 11 routes, relayer + attack templates, headers; found and fixed a Turbopack import issue, a polluted receipts table (cleaned), a port clash with another local session.

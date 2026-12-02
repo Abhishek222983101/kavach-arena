@@ -49,3 +49,17 @@ last_updated: 2026-12-02
 | D-B13 | Rate limiting and the daily budget are single atomic SQL statements (no transaction needed on the Neon HTTP driver); tested with 10 parallel calls on a 3-token bucket (exactly 3 allowed) | `packages/db/src/stores.ts`, `db.live.test.ts` |
 | D-B14 | Workspace packages use extensionless relative imports (Turbopack cannot resolve `./x.js` to `x.ts` inside transpiled packages) | build error, fixed |
 | D-B15 | Receipt table is insert-only (trigger); tests use `receipts_test` so the real chain is never polluted (a first test run did pollute it; cleaned, trigger restored) | `migrate-extra.ts` |
+
+## Build decisions (P7 to P9, 2 Dec)
+| # | Decision | Why / evidence |
+|---|---|---|
+| D-B16 | The signature UI element is the **refusal path**: an attempt travels down six layers and is stamped at the one that refused it; used in the Arena result card and (static) in "How it works". Reduced motion shows the final state | `components/kavach/RefusalPath.tsx` |
+| D-B17 | No 21st.dev downloads: the NiryatIQ shell components already in the repo (pipeline hero, marquee, accordion, number ticker, animated beam) covered every section, so no new third-party UI code was added | `components/landing`, `components/ui` untouched |
+| D-B18 | `/api/keys` publishes K1's **classical** private key and K2's seed on purpose. The account's ML-DSA-87 key is derived from the mnemonic (SDK `derivePqcCanonical`), not from the classical key, so publishing K1 does not publish it | read in the installed SDK source; `k1_native_classical` attack proves it |
+| D-B19 | Proof re-checks go through the server (`/api/proof/check`) because the testnet REST has no CORS; only hashes in the proof table are accepted | no open proxy |
+| D-B20 | Receipts are verified **in the browser** with the same rules as `@kavach/guard` (SHA-256 chain, ML-DSA-87 per receipt); a second button edits receipt #1 first so a judge can watch it fail | `lib/verify-receipts.ts` |
+| D-B21 | Deploy: root `vercel.json` (project Root Directory is `.`), `next` declared at the root so Vercel detects it, Node 22.x, and **all server packages bundled** (`serverExternalPackages: []`) because the Lambda runtime cannot `require()` the ESM-only @noble packages that @cosmjs pulls in. Reproduced locally with `--no-experimental-require-module` | first two deploys returned 500 on chain routes |
+| D-B22 | Cron: GitHub Actions call `/api/cron/*` with a bearer secret (`CRON_SECRET`, required in production, compared in constant time). Client IP comes from platform headers only (rate-limit bypass via spoofed `x-forwarded-for` closed) | `server/route.ts` |
+| D-B23 | MCP: a hand-written JSON-RPC core (`packages/mcp`, 7 tests) with five read-only tools; no tool can sign, send or change a mandate | `apps/web/src/server/mcp.ts` |
+| D-B24 | CBOM produced by `@qorechain/qorescan` (14 components) and uploaded by CI | `cbom.json` |
+| D-B25 | Cut for time and said so: Telegram alerts (P8.2), custodykit Go verifier (P8.4) | BUILD-PLAN |

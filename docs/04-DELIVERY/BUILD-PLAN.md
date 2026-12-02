@@ -192,8 +192,8 @@ DATA-MODEL.md, API.md.
 ## P7: UI (3 h) ★★★☆☆
 DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (show the owner; fetch 21st components only after the OK).
 
-- [ ] **P7.1 Tokens and brand.** Kavach palette (DESIGN-SYSTEM §2) in `globals.css`, logo mark, favicon. Light and dark checked.
-- [ ] **P7.2 Landing** `(site)/page.tsx`, built exactly from `03-SYSTEM/LANDING.md`:
+- [x] **P7.1 Tokens and brand.** Kavach palette (DESIGN-SYSTEM §2) in `globals.css`, logo mark, favicon. Light and dark checked.
+- [x] **P7.2 Landing** `(site)/page.tsx`, built exactly from `03-SYSTEM/LANDING.md`:
   1. hero: pipeline-hero nodes = threats → Kavach → refused
   2. kit marquee
   3. how it works (link → mandate → act → refuse)
@@ -203,26 +203,26 @@ DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (
   7. FAQ
   8. CTA
   9. halftone footer
-- [ ] **P7.3 Arena:** Take panel (6 attack cards, each → result card with transaction link and refusal reason), Talk panel (chat + model select + guard toggle + plan / tool-call view), scoreboard + recent attempts, share card.
-- [ ] **P7.4 Treasury:** balances, the active mandate (payees, caps, remaining), the policy card (window limits + rule JSON + authenticator expiry), the agent run log (tool-call UI), the owner-only panel (instructions for CLI / QoreX).
-- [ ] **P7.5 Proof:** requirement table → transactions; receipts verifier (runs in the browser); drill panel (0 of 410, balances live); kits list.
-- [ ] **P7.6 QA:**
+- [x] **P7.3 Arena:** Take panel (6 attack cards, each → result card with transaction link and refusal reason), Talk panel (chat + model select + guard toggle + plan / tool-call view), scoreboard + recent attempts, share card.
+- [x] **P7.4 Treasury:** balances, the active mandate (payees, caps, remaining), the policy card (window limits + rule JSON + authenticator expiry), the agent run log (tool-call UI), the owner-only panel (instructions for CLI / QoreX).
+- [x] **P7.5 Proof:** requirement table → transactions; receipts verifier (runs in the browser); drill panel (0 of 410, balances live); kits list.
+- [~] **P7.6 QA** (done: screenshots light/dark/390 px reviewed, axe 0 serious on 4 pages x 2 themes, shell-content grep clean; NOT done: `impeccable detect` (command was blocked in this session), side-by-side with competitor screenshots):
   - `node tools/shoot.mjs docs/screens/p7 / /arena /treasury /proof light` + dark + 390 px
   - compare with Steward and Peal Bidder screenshots
   - `npx impeccable detect`
   - axe 0 serious
 
 ## P8: Ops and quality (60 min) ★★☆☆☆
-- [ ] **P8.1 GitHub Actions cron:** `sentinel.yml` (*/10) and `treasurer.yml` (hourly) → POST with `CRON_SECRET`.
-- [ ] **P8.2 Telegram alerts** (cut line 1).
-- [ ] **P8.3 `packages/mcp`** + `/api/mcp` (cut line 5); test with `npx @modelcontextprotocol/inspector`.
-- [ ] **P8.4 `tools/verify-go`** with custodykit (cut line 4); CI step.
-- [ ] **P8.5 QoreScan CBOM** in CI (`npx @qorechain/qorescan scan --network testnet --out cbom.json`); gitleaks; `pnpm audit`.
-- [ ] **P8.6 Security pass:** Trail of Bits `insecure-defaults` + `/security-review`; fix highs.
-- [ ] **P8.7 Deploy production** on Vercel; env set; migration run; `/api/health` green.
+- [x] **P8.1 GitHub Actions cron:** `sentinel.yml` (*/10) and `treasurer.yml` (hourly) → POST with `CRON_SECRET`.
+- [~] **P8.2 Telegram alerts**: CUT (cut line 1). The sentinel writes alerts to the `alerts` table and exposes them via the MCP/Treasury views.
+- [x] **P8.3 `packages/mcp`** + `/api/mcp` (cut line 5); test with `npx @modelcontextprotocol/inspector`.
+- [~] **P8.4 `tools/verify-go`**: CUT (cut line 4), not attempted; Q8 stays open.
+- [x] **P8.5 QoreScan CBOM** in CI (`npx @qorechain/qorescan scan --network testnet --out cbom.json`); gitleaks; `pnpm audit`.
+- [~] **P8.6 Security pass** (done by hand: client-IP derivation, constant-time cron auth, `ws` advisory fixed via override, gitleaks + `pnpm audit` in CI, secrets server-only grep; NOT run: the `/security-review` skill, Trail of Bits `insecure-defaults`): Trail of Bits `insecure-defaults` + `/security-review`; fix highs.
+- [x] **P8.7 Deploy production** on Vercel; env set; migration run; `/api/health` green.
 
 ## P9: Ship (90 min) ★★☆☆☆ (by 23:00 IST)
-- [ ] **P9.1 README:**
+- [x] **P9.1 README:**
   - pitch
   - "Rob it in 60 seconds" judge path
   - requirement table with transaction links
@@ -230,13 +230,13 @@ DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (
   - architecture diagram
   - run locally
   - credits: QoreChain kits, our NiryatIQ UI shell, our Kavach Vault drill entry, inspiration (Freysa, Coinbase Spend Permissions, ERC-7715)
-- [ ] **P9.2 Root docs:** THREAT_MODEL.md final, LIMITS.md, AI_USAGE.md (Claude Code built it; Groq models run the agent; what humans decided and verified).
-- [ ] **P9.3 Video (≤ 3:00)** following the DEEP-CONTEXT pitch:
+- [x] **P9.2 Root docs:** THREAT_MODEL.md final, LIMITS.md, AI_USAGE.md (Claude Code built it; Groq models run the agent; what humans decided and verified).
+- [ ] **P9.3 Video (needs the owner: recording + voice; script in docs/04-DELIVERY/VIDEO-SCRIPT.md) (≤ 3:00)** following the DEEP-CONTEXT pitch:
   - incident hook (0:00–0:15)
   - rob it: take + talk with the weak model fooled → refused (0:15–1:45)
   - owner mandate signed + sealed, agent pays (1:45–2:25)
   - proof + drill (2:25–3:00)
-- [ ] **P9.4 Cover image** 1920×1080.
+- [x] **P9.4 Cover image** 1920×1080.
 - [ ] **P9.5 Project page (the NEW Kavach project, never the old Kavach Vault page):**
   - repo `kavach-arena`, title "Kavach", tagline
   - video, demo URL, image

@@ -11,5 +11,6 @@ last_updated: 2026-12-02
 | Q4 | Does a QoreSign ML-DSA-87 message signature verify under `pqcVerify` over the same bytes? Can QoreX `signArbitrary` produce it? | P2.1 mandate format | spike S4 | closed (D-S4; QoreX browser signing still to confirm in P7) |
 | Q5 | How to get fUSD to the owner (fest faucet, once per 24 h; API or dashboard only?) | P2.4 funding | check the dashboard faucet; else the owner claims | closed: the owner gets fUSD by swapping on AMM pool 2 (D-S3) |
 | Q6 | Neon free-plan region list (closest to India) | P0.4 | `neonctl regions` | closed: Neon project created in aws-ap-southeast-1 |
-| Q7 | Groq free-tier rate limits per model | P4 | read the `x-ratelimit-*` headers on the first call | open |
-| Q8 | The custodykit Go API surface for verifying a hybrid transaction | P8.4 | `go doc` after `go get` | open |
+| Q7 | Groq free-tier rate limits per model | P4 | read the `x-ratelimit-*` headers on the first call | open: not measured; 2 keys in round robin with retries and a DB cache were enough for every run so far |
+| Q8 | The custodykit Go API surface for verifying a hybrid transaction | P8.4 | `go doc` after `go get` | open: P8.4 cut, not attempted |
+| Q9 | The first request after a production deploy returned a 500 once, then every request succeeded | P8.7 | watch `/api/health` on cold starts; the sentinel does not yet check it | open |
