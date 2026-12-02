@@ -1,0 +1,15 @@
+# Kavach
+> An AI agent's treasury on QoreChain testnet with public keys. Anyone can try to rob it; the chain refuses every attempt. Track: Post-Quantum AI Agents (Build Before Q-Day).
+
+Facts (each verifiable in PROOF.md and on chain):
+- Live: https://kavach-arena.vercel.app (Arena, Treasury, Proof). Video: https://youtu.be/P8EVEqjRRSk
+- Treasury contract 0xEeea8B99f77e8c516DAd68e352DB522486516ae6 verifies the owner's ML-DSA-87 mandate with the pqcVerify precompile and checks key status with pqcKeyStatus.
+- Agent keys K1 (secp256k1) and K2 (ed25519) are published on purpose; the agent account's ML-DSA-87 key is not.
+- Layers: scoped EVM window (node), smart-account spending rule (Treasury.pay only), treasury mandate (payees, caps, budget), owner signature.
+- 26 proof transactions re-checked by `pnpm evidence`; 21 hybrid signatures verified offline by a Go tool on the QoreChain custody kit.
+- Real model fooled 8/10 without rules, 0/10 with Kavach prompt; the chain refused every fooled payment.
+- Contract: 49 tests, 100% coverage, 35/35 mutants caught; ~1,000 randomized attacks refused. $0 stolen.
+- Kits: SDK, PQC key registration with proof of possession, QoreSign, QoreSeal (ML-KEM-1024), EVM windows, smart accounts, AMM, fUSD, QoreScan, custody kit.
+- Limits: honest Arena payments are dry runs; not audited.
+
+Docs: README.md, JUDGES.md, PROOF.md, LIMITS.md, THREAT_MODEL.md, QUANTUM_READINESS.md, CHAIN_NOTES.md, AI_USAGE.md

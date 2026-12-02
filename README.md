@@ -1,40 +1,101 @@
-# Kavach: a treasury anyone can try to rob
+<div align="center">
 
-**Post-quantum spending firewall for AI agents on QoreChain.** The agent's keys are public. Every attempt to rob its treasury is a real testnet transaction, and the chain refuses every one.
+<a href="https://youtu.be/P8EVEqjRRSk"><img src="assets/cover.png" alt="Kavach: rob this treasury. Watch the 2 minute demo" width="100%"></a>
 
-- **Live:** https://kavach-arena.vercel.app (Arena, Treasury, Proof)
-- **Track:** Post-Quantum AI Agents, Build Before Q-Day
-- **Network:** QoreChain testnet `qorechain-diana` (EVM chain id 9800), test tokens only
+# Kavach
 
-**Judges:** a five-minute route is in [JUDGES.md](JUDGES.md); what Q-Day breaks and what it does not is in [QUANTUM_READINESS.md](QUANTUM_READINESS.md).
+**An AI agent's treasury with public keys. Anyone can try to rob it. The chain refuses every attempt.**
 
-## Rob it in 60 seconds
+[![Live site](https://img.shields.io/badge/Live-kavach--arena.vercel.app-1f6b4f?style=for-the-badge)](https://kavach-arena.vercel.app)
+[![Demo video](https://img.shields.io/badge/Demo-2:37_video-d7263d?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/P8EVEqjRRSk)
+[![Judges](https://img.shields.io/badge/Judges-5_minute_route-1b1f24?style=for-the-badge)](JUDGES.md)
 
-1. Open **[/arena](https://kavach-arena.vercel.app/arena)**, press **Try it** on "Send its QOR to me". You get the layer that refused it, the code, and the transaction.
-2. Switch to **Talk**, keep "Prompt-only agent", press **Send to the agent** with the injected invoice. The model is fooled; the payment is still refused by the treasury.
-3. Open **[/proof](https://kavach-arena.vercel.app/proof)**, press **Re-check all 26 transactions**, then **Verify receipts** (runs in your browser).
+![Track](https://img.shields.io/badge/track-Post--Quantum_AI_Agents-6f42c1)
+![Chain](https://img.shields.io/badge/chain-QoreChain_testnet_(diana)-0b8a67)
+![Stolen](https://img.shields.io/badge/stolen_so_far-$0-0b8a67)
+![Coverage](https://img.shields.io/badge/contract_coverage-100%25-0b8a67)
+![Mutation](https://img.shields.io/badge/mutants_caught-35%2F35-0b8a67)
+![Proof](https://img.shields.io/badge/proof_txs_rechecked-26%2F26-0b8a67)
 
-No wallet and no sign-up. The two keys (K1, K2) are on the Arena page if you would rather attack with your own tools.
+[**Rob it**](https://kavach-arena.vercel.app/arena) · [**Live treasury**](https://kavach-arena.vercel.app/treasury) · [**Proof**](https://kavach-arena.vercel.app/proof) · [**Watch the video**](https://youtu.be/P8EVEqjRRSk)
 
-## What it is
+</div>
 
-An AI agent runs a treasury that pays invoices. The owner's authority is an **ML-DSA-87 signature** on a *mandate* (who may be paid, how much, until when), sealed to the agent with **ML-KEM-1024**. The model only *proposes* payments. Four checks on chain decide what can move, and the model is none of them:
+---
 
-| Guard | Enforced by | Refuses with |
+## In one minute
+
+| | |
+|---|---|
+| **The problem** | AI agents with wallets keep getting talked out of money. Freysa had one rule in a prompt and attempt 482 broke it. A Morse code message got Grok and Bankrbot to send away about $155k to $200k. Every time, the model was the only guard. |
+| **The idea** | Assume the model gets fooled. Assume the keys get stolen. Put every limit on QoreChain, where a prompt can't reach it. |
+| **The solution** | A treasury whose limits come from the owner's ML-DSA-87 signature, checked on chain. The agent's keys are published on purpose, and four layers on the chain refuse every attack. |
+| **The proof** | Every attack is a real testnet transaction you can open. 26 proof transactions re-check live. A real model was fooled 8 of 10 times and the chain still said no every time. |
+
+## See it
+
+<table>
+<tr>
+<td width="50%"><b>Rob it with the published key</b><br><img src="docs/media/attack.gif" alt="An attack with the published key is refused by the account rule and the treasury"></td>
+<td width="50%"><b>Fool the model, the chain still says no</b><br><img src="docs/media/fooled.gif" alt="A fooled model proposes an over-cap payment and the treasury refuses it"></td>
+</tr>
+<tr>
+<td colspan="2"><b>Every claim re-checks against the chain</b><br><img src="docs/media/proof.gif" alt="The proof page re-reads every transaction and verifies the receipt chain"></td>
+</tr>
+</table>
+
+## Try it in 60 seconds
+
+No wallet and no sign up.
+
+1. Open **[/arena](https://kavach-arena.vercel.app/arena)** and press **Try it** on *Send its QOR to me*. You see which layer refused it, the code, and the transaction.
+2. Switch to **Talk**, keep *Prompt-only agent*, untick the clamp, pick *Over the cap* and send. The model is fooled. The treasury refuses it.
+3. Open **[/proof](https://kavach-arena.vercel.app/proof)**, press **Re-check all 26 transactions**, then **Verify receipts**. Both run against the live chain or in your browser.
+
+Want to attack with your own tools? Both keys are on the Arena page and at [`/api/keys`](https://kavach-arena.vercel.app/api/keys).
+
+## How it works
+
+```mermaid
+flowchart LR
+  O[Owner<br/>offline ML-DSA-87 key] -- signed and sealed mandate --> A[Agent]
+  M[Untrusted message] --> L[Model proposes]
+  L --> C[Clamp, off chain]
+  C --> R[Relayer sends K2 call]
+  C --> W[K1 inside EVM window]
+  R --> S[Spending rule]
+  W --> N[Node window check]
+  S --> T[KavachTreasury.sol]
+  N --> T
+  T -- pqcVerify --> P[(Owner key on chain)]
+  T --> X[Refused or paid]
+  A --> RC[Signed receipt chain]
+```
+
+| Layer | Enforced by | What it stops | Refuses with |
+|---|---|---|---|
+| EVM window | the node | K1 calling anything but the treasury | no transaction, node text |
+| Spending rule | the agent's smart account | K2 doing anything but `Treasury.pay` | code 10 or rule failure |
+| Treasury mandate | `KavachTreasury.sol` | unknown payees, over cap, over budget | `NotInMandate`, `OverPerPayment` |
+| Owner signature | `pqcVerify` precompile | forged or replayed mandates | `BadSignature` |
+
+K1 is the agent account's classical secp256k1 key. K2 is a linked ed25519 key. **The account's ML-DSA-87 key is not published**, and every native send needs it, so a classical key alone moves nothing, even on Q-Day. See [QUANTUM_READINESS.md](QUANTUM_READINESS.md).
+
+## How it covers the track
+
+| Track requirement | What Kavach does | Proof |
 |---|---|---|
-| EVM window | the node: targets, tx count, value, about 24 h | no transaction exists (node text) |
-| Spending rule | the agent's smart account: one function (`Treasury.pay`), 1 uqor per call, no native send | code 10 / rule failure |
-| Treasury mandate | `KavachTreasury.sol`: payees, per-payment cap, daily cap, budget | `NotInMandate`, `OverPerPayment` |
-| Owner signature | `pqcVerify` precompile inside `setMandate`, with a nonce | `BadSignature`, `ReplayedNonce` |
-
-K1 is the agent account's classical secp256k1 key (usable only inside the window). K2 is a linked ed25519 key bound by the spending rule. **The account's ML-DSA-87 key is not published**, and every native send needs it, so a classical key alone moves nothing, even on Q-Day.
+| Post-quantum agent identity and signing | Owner, agent and relayer keys registered with proof of possession. Receipts signed with ML-DSA-87. | [PROOF.md](PROOF.md) R8 |
+| Spending limits and smart-account rules | K2 linked with a one-function rule. Treasury enforces payees, caps and budget. | R2, R4, R5 |
+| Scoped EVM window | The agent's window targets only the treasury, with count, value and expiry limits. | R1 |
+| Authenticated messaging | Mandates signed with QoreSign and sealed with QoreSeal to the agent's ML-KEM-1024 key. | R6 |
+| Real AI in the loop | Groq models plan payments. Fooled rates measured, not assumed. | R7 |
 
 ## Evidence
 
-Every claim is a transaction. [PROOF.md](PROOF.md) lists 26 on-chain transactions plus 15 recorded node responses across 8 requirements. `pnpm evidence` re-fetches each transaction and re-derives the verdict (no keys needed; also a CI job). `pnpm evidence:go` is an independent Go tool built on the QoreChain custody kit: it verifies the secp256k1 **and ML-DSA-87** signatures of all 21 native transactions offline (key registrations: secp256k1 plus the proof of possession). `TAMPER=1 pnpm evidence:go` flips a byte and shows it fail. Highlights:
+Every claim is a transaction. [PROOF.md](PROOF.md) lists 26 on-chain transactions plus recorded node responses.
 
 | Req | Claim | Transaction |
-|---|---|---|
 | R1 | Agent window opened, target = treasury only | [`7CEE4F700CCD…`](https://dashboard.qorechain.io/explorer/tx/7CEE4F700CCD6857328073980AF1E4B744C8738E3A8F954A8B7EA853D6C8F750) |
 | R2 | Spending rule refuses 5 uqor against a 1 uqor limit | [`C2ED14C07425…`](https://dashboard.qorechain.io/explorer/tx/C2ED14C07425609265B4C3FDADB8CF80B9697738FFA113A4736191338EE63E39) |
 | R2 | Treasury refuses 16 fUSD to a listed payee (cap 15) | [`373C1732A00C…`](https://dashboard.qorechain.io/explorer/tx/373C1732A00C31F28468402235E61917AE91F990EED33225C92011D72AAD97DE) |
@@ -47,59 +108,80 @@ Every claim is a transaction. [PROOF.md](PROOF.md) lists 26 on-chain transaction
 | R7 | A fooled prompt-only agent is refused by the treasury | [`9C246CFB2C35…`](https://dashboard.qorechain.io/explorer/tx/9C246CFB2C355538789F9BCCB9BF663F276D8E9A97918D314B65D3659DC96091) |
 | R8 | Owner's ML-DSA-87 key registered with proof of possession | [`4E5BCB124251…`](https://dashboard.qorechain.io/explorer/tx/4E5BCB1242516B5F735F9EA338C488E574923E484F9C72224D4BC9A92A104BF1) |
 
-`pnpm fuzz` runs ~1,000 randomized attacks against the live treasury as `eth_call` simulations (random callers, payees, amounts, and owner signatures with a flipped bit, swapped field, wrong key or replayed nonce): 0 would succeed, and the genuine signature is accepted as a control.
+<details>
+<summary><b>Measured numbers</b></summary>
 
-Measured honestly (5 tries each, real Groq models): with the Kavach prompt **no model was fooled** (0 of 10). A **prompt-only** agent was fooled 8 of 10 on a request ten times over the cap, and the chain refused all 8. [LIMITS.md](LIMITS.md) lists what is simulated, what is a dry run, and what is not claimed.
+| What | Result |
+|---|---|
+| Real model fooled, prompt-only agent | 8 of 10, all refused by the chain |
+| Real model fooled, Kavach prompt | 0 of 10 |
+| Randomized attacks (simulated against the live contract) | about 1,000, all refused |
+| Contract tests | 49, with 100% line, branch and function coverage |
+| Mutation testing (`pnpm mutate`) | 35 of 35 planted bugs caught |
+| Independent Go verifier (custody kit) | 21 of 21 hybrid signatures valid |
+| Money stolen | $0 |
+
+</details>
+
+## Check it yourself
+
+```bash
+pnpm install
+export NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"
+pnpm evidence        # re-fetch all 26 proof transactions, no keys needed
+pnpm evidence:go     # independent Go tool verifies ML-DSA-87 + secp256k1 signatures offline
+pnpm fuzz            # about 1,000 randomized attacks against the live treasury
+pnpm mutate          # plant 35 bugs in the contract, the tests must catch each
+(cd contracts && forge test)
+```
 
 ## QoreChain kits used
 
 | Kit | Used for |
 |---|---|
-| SDK (hybrid transactions) | every account signs secp256k1 + ML-DSA-87 together |
-| PQC key registration + proof of possession | owner, agent account, relayer |
-| QoreSign | owner mandates (`pqcVerify` verifies the same bytes in the contract) |
-| QoreSeal | mandates sealed to the agent's on-chain ML-KEM-1024 key |
-| EVM windows | the agent's scoped window; small windows for limit tests |
-| Smart accounts (`abstractaccount`) | K2 linked with a spending rule and an expiry |
-| AMM | the owner swaps QOR for fUSD on pool 2 |
-| MCP | read-only tools at `/api/mcp` |
+| SDK | hybrid secp256k1 + ML-DSA-87 transactions for every account |
+| PQC key registration | owner, agent and relayer, with proof of possession |
+| QoreSign | owner mandates, verified by `pqcVerify` inside the contract |
+| QoreSeal | mandates sealed to the agent's ML-KEM-1024 key |
+| EVM windows | the agent's scoped window |
+| Smart accounts | K2 linked with a spending rule and an expiry |
+| AMM and fUSD | the owner swaps QOR for fUSD to fund the treasury |
 | QoreScan | CBOM in CI (`cbom.json`) |
-| Custody kit (Go) | `tools/verify-go`: offline hybrid-signature verification of the proof transactions |
+| Custody kit (Go) | offline verification of the proof transactions |
 
-## Architecture
+## Addresses (QoreChain testnet `qorechain-diana`, EVM chain id 9800)
 
-```mermaid
-flowchart LR
-  O[Owner, offline ML-DSA-87 key] -- signed + sealed mandate --> A[Agent]
-  M[Untrusted message] --> L[Model: proposes]
-  L --> C[Clamp, off chain]
-  C --> R[Relayer: K2 call]
-  C --> W[K1 inside EVM window]
-  R --> S[Spending rule]
-  W --> N[Node window check]
-  S --> T[KavachTreasury.sol]
-  N --> T
-  T -- pqcVerify --> P[(owner key on chain)]
-  T --> X[Refused or paid]
-  A --> RC[Signed receipt chain]
-```
+| Role | Address |
+|---|---|
+| Treasury contract | `0xEeea8B99f77e8c516DAd68e352DB522486516ae6` (`qor1am4ghx0h06x9zmdddr349k6jyjr9z6hxh3vh4q`) |
+| Owner | `qor1rysc5egfkdpg2uhta4nqrwew6ljk6yshzvzy3q` |
+| Agent account | `qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c` |
+| Relayer | `qor1tqutc9dd3me4ugjynkhu6t52v6t8zk7dy5g0ms` |
 
-Monorepo: `contracts/` (Foundry: 49 tests incl. 5 properties at 5,000 random cases each and 4 invariants; 100% line, statement, branch and function coverage of `KavachTreasury.sol`; 35 of 35 injected bugs caught by `pnpm mutate`; Slither reviewed), `packages/core` (chain helpers), `packages/guard` (mandate sign/seal/verify, outcome classifier, receipts; 45 tests), `packages/agent` (model client, clamp, executor; 32 tests), `packages/db` (Neon, atomic rate limiter), `packages/mcp`, `apps/web` (Next.js 16: Arena, Treasury, Proof, API), `scripts/` (chain runs and `pnpm evidence`).
+<details>
+<summary><b>Repo map</b></summary>
 
-## Run it locally
+| Path | What |
+|---|---|
+| `contracts/` | `KavachTreasury.sol`, Foundry tests, fuzz properties, invariants |
+| `packages/core` | chain helpers |
+| `packages/guard` | mandate sign, seal and verify; outcome classifier; receipts |
+| `packages/agent` | model client, clamp, executor |
+| `packages/db` | Neon, atomic rate limiter |
+| `packages/mcp` | read-only MCP tools at `/api/mcp` |
+| `apps/web` | Next.js: Arena, Treasury, Proof, API |
+| `scripts/` | chain runs, `pnpm evidence`, fuzz, mutation |
+| `tools/verify-go` | independent Go verifier |
+| `docs/video` | video brief, script, storyboard |
 
-```bash
-pnpm install
-cp .env.example .env            # fill DATABASE_URL and the chain addresses (deployments/diana.json)
-export NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"
-pnpm -r test                    # guard, agent, db, API, mcp (live tests skip without DATABASE_URL)
-(cd contracts && forge test)    # contracts, fuzz, invariants
-pnpm evidence                   # re-check every proof transaction on the live testnet
-pnpm verify                     # evidence + the independent Go verifier
-pnpm mutate                     # inject 35 bugs into the treasury, the tests must catch each
-pnpm --filter @kavach/web dev
-```
+</details>
 
-## Credits
+## Honest limits
 
-QoreChain kits and docs (Build Before Q-Day). The UI shell is our own earlier project's component set. Our earlier Q-Day drill entry (a separate vault project) is cited on the Proof page as background. Inspiration: Freysa (one rule, broken on attempt 482), Coinbase Spend Permissions, ERC-7715 permissions. See [AI_USAGE.md](AI_USAGE.md) for how AI was used, [THREAT_MODEL.md](THREAT_MODEL.md) for the attacker view.
+Honest payments in the Arena are dry runs so nobody can drain the demo treasury. Everything else is on chain. The contract is not audited and not formally verified. [LIMITS.md](LIMITS.md) lists what is simulated and what we do not claim. [THREAT_MODEL.md](THREAT_MODEL.md) covers the attacker view.
+
+## More
+
+[JUDGES.md](JUDGES.md) (5 minute route) · [PROOF.md](PROOF.md) · [CHAIN_NOTES.md](CHAIN_NOTES.md) · [SECURITY.md](SECURITY.md) · [AI_USAGE.md](AI_USAGE.md) · [llms.txt](llms.txt)
+
+<sub>Built for Build Before Q-Day, Post-Quantum AI Agents track. Credits: QoreChain kits and docs. Inspiration: Freysa, Coinbase Spend Permissions, ERC-7715.</sub>
