@@ -28,4 +28,4 @@ Written from what we observed on 2 Dec 2026. Anything not listed here is not cla
 - Multiple owners, multisig, or recovery. One owner key.
 - That models cannot be fooled. We claim only that a fooled model cannot move money outside the owner's mandate.
 - The relayer pays fees from a small, capped balance; under heavy use the Arena rate-limits and then asks visitors to run the attacks themselves.
-- The agent account's production window lasts about 24 hours from when it was opened and must be renewed (the sentinel warns).
+- The agent account's production window lasts at most 28 hours, so it is renewed automatically (`renew-window` workflow, every 6 hours, only when under 9,000 blocks remain). If that job ever fails, K1 attacks show "window expired" until it is renewed (`pnpm renew-window`); the sentinel alerts first.

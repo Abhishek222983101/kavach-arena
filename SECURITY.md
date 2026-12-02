@@ -18,5 +18,8 @@ Testnet project; no real funds. If you find a way to move the treasury's money o
 
 The deployed contract was **not** edited to silence these (it would break the "deployed bytecode matches this source" check).
 
+## One deliberate trade-off
+The agent account's mnemonic (including its ML-DSA-87 key) is a GitHub Actions secret used by `renew-window.yml`, so the account's EVM window can be renewed every day of judging without a human. It is not on the web server. The account holds only its own fee balance (about 59 testnet QOR); the treasury's funds are protected by the mandate, not by this account. See T21 in THREAT_MODEL.md.
+
 ## Not done
 Formal verification and mutation testing (see LIMITS.md). No third-party audit.
