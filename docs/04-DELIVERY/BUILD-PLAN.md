@@ -237,10 +237,10 @@ DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (
   - owner mandate signed + sealed, agent pays (1:45–2:25)
   - proof + drill (2:25–3:00)
 - [ ] **P9.4 Cover image** 1920×1080.
-- [ ] **P9.5 Project page:**
-  - repo → `kavach-arena`, title "Kavach", tagline
+- [ ] **P9.5 Project page (the NEW Kavach project, never the old Kavach Vault page):**
+  - repo `kavach-arena`, title "Kavach", tagline
   - video, demo URL, image
-  - **add every new address** (owner, agent account, relayer, treasury) and keep the drill addresses
+  - **every address this project uses** (owner, agent account, relayer, treasury); not the drill addresses (they belong to the Kavach Vault entry)
   - kits and features ticked honestly; AI-Native + Campus + India
   - **Check again** → screenshot of the Verified list
 - [ ] **P9.6 Make the repo public;** final `pnpm evidence` run; tag `v1.0.0`.

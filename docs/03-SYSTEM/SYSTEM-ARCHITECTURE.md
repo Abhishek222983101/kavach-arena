@@ -100,7 +100,7 @@ FAQ: the agent should act on chain in practice. An agent can act within limits w
 ## 4. Decisions locked
 | # | Decision | Why |
 |---|---|---|
-| D1 | New repo `kavach-arena`, new Neon and Vercel projects; the Kavach Vault project page relinks to it; `kavach-vault` stays as the drill record | Fresh, product-shaped repo; the drill evidence is imported, not rewritten |
+| D1 | New repo `kavach-arena`, new Neon and Vercel projects, **new project page**; the Kavach Vault project page and repo stay untouched (they hold the Q-Day Survivor drill entry) | Fresh, product-shaped repo; the drill evidence is imported, not rewritten |
 | D2 | New contract `KavachTreasury` (mandate-based); drill vaults untouched | The drill vault's owner is the drill account (never send from it) |
 | D3 | The agent has **two published keys on one agent account A**: **K1** = A's classical secp256k1 key, usable only inside A's scoped EVM window (targets = treasury); **K2** = an ed25519 linked key (authenticator, permission `evm` only, rule `allowed_evm_calls` = `Treasury.pay`), submitted by our relayer. A's ML-DSA-87 key is held by the owner, so only the owner can open windows, link or revoke keys | Covers both on-chain guards the track names; two leaked keys, two independent refusals; least privilege |
 | D4 | Authority = owner's ML-DSA-87 mandate verified **on chain** (`pqcVerify` in `setMandate`) | The model and the agent key can't widen anything |
@@ -428,7 +428,7 @@ Mandate canonical encoding: `KAVACH-MANDATE-v1 ‖ chainId ‖ treasury ‖ abi.
 - `neonctl projects create --name kavach-arena` → `DATABASE_URL`.
 - Drizzle `migrate` in the build step (guarded).
 - GitHub repo `kavach-arena` (public at submission), Actions secrets.
-- The project page relinks the repo, adds the new addresses (owner, agent account, relayer, treasury) and keeps the drill addresses listed.
+- A **new** project page ("Kavach", Post-Quantum AI Agents) links this repo and lists only this project's addresses (owner, agent account, relayer, treasury). The old Kavach Vault page is never edited.
 
 ## 20. Risks and fallbacks
 | Risk | Fallback |
