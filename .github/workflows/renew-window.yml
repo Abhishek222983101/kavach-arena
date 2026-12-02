@@ -22,6 +22,6 @@ jobs:
           NODE_OPTIONS: --dns-result-order=ipv4first --no-network-family-autoselection
         run: |
           test -n "$AGENT_MNEMONIC"
-          mkdir -p .secrets && umask 177 && printf '%s' "$AGENT_MNEMONIC" > .secrets/agent.mnemonic
+          mkdir -p .secrets && (umask 177; printf '%s' "$AGENT_MNEMONIC" > .secrets/agent.mnemonic)
           pnpm renew-window
           rm -f .secrets/agent.mnemonic
