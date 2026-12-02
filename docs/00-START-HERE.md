@@ -14,6 +14,7 @@ last_updated: 2026-12-02
 | `03-SYSTEM/SYSTEM-ARCHITECTURE.md` | what we build (main reference) | §0–§5 once; module sections per phase |
 | `03-SYSTEM/DATA-MODEL.md` · `API.md` · `INTEGRATIONS.md` · `TRD.md` | schema · endpoints · chain/Groq/Neon/Vercel · tech summary | backend and chain phases |
 | `03-SYSTEM/DESIGN-SYSTEM.md` | direction, anti-slop rules, tokens, screens | any UI work |
+| `03-SYSTEM/LANDING.md` | the landing page: each shell component → Kavach content (hero props, steps, FAQ) | P0.2, P7.2 |
 | `02-PRODUCT/PRD.md` · `WORKFLOWS.md` | requirement IDs (PR-*) · journeys and states | before changing a feature |
 | `../THREAT_MODEL.md` | attacks → defences → tests | contract, guard, relayer work |
 | `04-DELIVERY/SCENARIOS.md` | demo presets, take templates, video beats | P4, P6, P9 |

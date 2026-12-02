@@ -193,7 +193,7 @@ DATA-MODEL.md, API.md.
 DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (show the owner; fetch 21st components only after the OK).
 
 - [ ] **P7.1 Tokens and brand.** Kavach palette (DESIGN-SYSTEM §2) in `globals.css`, logo mark, favicon. Light and dark checked.
-- [ ] **P7.2 Landing** `(site)/page.tsx`:
+- [ ] **P7.2 Landing** `(site)/page.tsx`, built exactly from `03-SYSTEM/LANDING.md`:
   1. hero: pipeline-hero nodes = threats → Kavach → refused
   2. kit marquee
   3. how it works (link → mandate → act → refuse)
