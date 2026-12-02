@@ -25,7 +25,7 @@ export function Treasury() {
     <div>
       <p className="font-mono text-[12px] text-muted-foreground">Treasury · live from testnet qorechain-diana</p>
       <h1 className="font-display mt-3 max-w-[18ch] text-[44px] leading-[0.98] md:text-[72px]">What the agent is allowed to do.</h1>
-      <p className="mt-4 max-w-[62ch] text-[16px] leading-7 text-muted-foreground">Read straight from the chain: the owner&apos;s mandate, the agent&apos;s window and its spending rule. Together they are everything the agent can do, whatever a message tells it.</p>
+      <p className="mt-4 max-w-[56ch] text-[16px] leading-7 text-muted-foreground">Read straight from the chain: the owner&apos;s mandate, the agent&apos;s window and its spending rule. Together they are everything the agent can do, whatever a message tells it.</p>
       {err && <p role="alert" className="mt-6 text-[14px] text-[var(--risk)]">Could not load the treasury. The chain may be rate-limiting; reload in a moment.</p>}
 
       <div className="mt-10 grid gap-px overflow-hidden rounded-[14px] border border-hairline-strong bg-[var(--hairline-strong)] sm:grid-cols-2 lg:grid-cols-4">

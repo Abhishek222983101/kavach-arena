@@ -40,7 +40,7 @@ export function ProofTable({ requirements, generatedAt }: { requirements: Req[];
       {requirements.map((r) => (
         <section key={r.id} className="mt-12" aria-labelledby={`req-${r.id}`}>
           <h2 id={`req-${r.id}`} className="text-[22px] font-medium tracking-[-0.01em]"><span className="mr-2 font-mono text-[14px] text-muted-foreground">{r.id}</span>{r.title}</h2>
-          <p className="mt-1 max-w-[68ch] text-[15px] leading-6 text-muted-foreground">{r.text}</p>
+          <p className="mt-1 max-w-[56ch] text-[15px] leading-6 text-muted-foreground">{r.text}</p>
           <ul className="mt-4 divide-y divide-hairline rounded-[14px] border border-hairline-strong bg-surface">
             {r.items.map((i, k) => {
               const x = i.hash ? v[i.hash] : undefined;
