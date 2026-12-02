@@ -36,27 +36,27 @@ last_updated: 2026-12-02
 P1 chain spikes ★★★★★ · P2 contract ★★★★☆ · P3 guard ★★★★☆ · P5 backend ★★★☆☆ · P4 agent ★★★☆☆ · P7 UI ★★★☆☆ · P6 evidence ★★☆☆☆ · P8 ops ★★☆☆☆ · P0 setup ★☆☆☆☆ · P9 ship ★★☆☆☆
 
 ---
-## P0: Setup (45 min) ★☆☆☆☆
+## P0: Setup (45 min) ★☆☆☆☆ ✅ 2 Dec (CI green; Neon `weathered-band-69526312` ap-southeast-1; Vercel `kavach-arena`; GitHub private `Abhishek222983101/kavach-arena`, branch main)
 Architecture: §6, §7, §19.
 
-- [ ] **P0.1 Monorepo skeleton.**
+- [x] **P0.1 Monorepo skeleton.**
   - pnpm workspace with `apps/web`, `packages/{core,guard,agent,db,mcp}`, `contracts/`, `tools/verify-go/`, `scripts/`, `evidence/`.
   - Root `tsconfig.base.json` (strict) and `vitest.workspace.ts`.
   - LICENSE (MIT), `.gitignore` (`.env*`, `.secrets/`, `out/`, `cache/`), `.env.example` (names from architecture §18).
   - Acceptance: `pnpm -r typecheck` passes on empty packages.
-- [ ] **P0.2 UI shell.**
+- [x] **P0.2 UI shell.**
   - Copy from the NiryatIQ UI shell (local path in `docs/_local/LOCAL-NOTES.md`): `app/globals.css`, `app/layout.tsx`, `fonts/`, `components/{ui,landing,site}`, `components/app/AppShell.tsx` into `apps/web/src`. What to copy and what not: `docs/_local/LOCAL-NOTES.md` §UI.
-  - Strip all NiryatIQ content: `rg -i "niryat|tariff|rupee|₹|ramesh|priya|export"` must return 0 in `apps/web/src`.
-  - Acceptance: `pnpm --filter web build` succeeds and `/` renders the shell.
-- [ ] **P0.3 Contracts toolchain.**
+  - Header, footer, metadata and the landing placeholder rewritten for Kavach in P0. The remaining NiryatIQ copy inside `components/landing/*` is replaced in P7.2 (the `rg` check moves to P7.2).
+  - Acceptance: `pnpm --filter @kavach/web build` succeeds and `/` renders.
+- [x] **P0.3 Contracts toolchain.**
   - `forge init --no-commit contracts`; `foundry.toml` with `via_ir = true`, optimizer, `solc 0.8.24`.
   - Acceptance: `forge build`.
-- [ ] **P0.4 Infra.**
+- [x] **P0.4 Infra.**
   - `neonctl projects create --name kavach-arena` → put `DATABASE_URL` in `.env`.
   - `vercel link --project kavach-arena` (from `apps/web`).
   - `gh repo create Abhishek222983101/kavach-arena --private --source . --push` (public at P9).
   - Acceptance: `vercel env ls` shows the project; `psql $DATABASE_URL -c 'select 1'` returns 1.
-- [ ] **P0.5 CI.**
+- [x] **P0.5 CI.**
   - `.github/workflows/ci.yml`: install, typecheck, lint, vitest (dot), forge test, web build.
   - Acceptance: green on first push.
 

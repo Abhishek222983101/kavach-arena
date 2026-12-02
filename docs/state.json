@@ -1,12 +1,12 @@
 {
   "project_name": "Kavach",
   "onboarded": true,
-  "stage": "docs-v1",
-  "current_focus": "P0 setup then P1 chain spikes",
+  "stage": "P0-done",
+  "current_focus": "P1 chain spikes",
   "next_question": "Q1-Q4 spikes",
   "open_questions": 8,
   "assumptions": 4,
   "handoff_ready": false,
-  "last_session": "2026-12-02 docs v1 written",
+  "last_session": "2026-12-02 P0 setup done, CI green",
   "last_updated": "2026-12-02"
 }
