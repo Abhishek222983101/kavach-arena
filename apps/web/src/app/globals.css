@@ -5,31 +5,30 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Two surfaces, one product:
- *  - the site is night-shift navy (the port at night, the globe)
- *  - the readiness pack is a paper document laid on it (.paper scope)
- * Saffron (--brand) is the only accent: the primary action and money.
+ * Kavach: a vault's audit log, not a hacker movie.
+ * One warm-paper (light) or ink (dark) surface, hairline depth, one accent (vault green, under 5% of the screen)
+ * and one stamp colour (oxblood) used only for REFUSED.
  */
 :root {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --ink: #09090b;
-  --ink-muted: #5f6068;
-  --hairline: rgb(9 9 11 / 0.07);
-  --hairline-strong: rgb(9 9 11 / 0.13);
-  --brand: #09090b;
-  --brand-hover: #27272a;
-  --brand-ink: #ffffff;
-  --brand-soft: rgb(9 9 11 / 0.05);
-  --good: #0f7b4b;
-  --good-soft: rgb(15 123 75 / 0.09);
-  --warn: #92560a;
-  --warn-soft: rgb(180 110 20 / 0.1);
-  --risk: #c2261b;
-  --risk-soft: rgb(194 38 27 / 0.07);
-  --stamp: #1f47b8;
-  --signal: #1d3cff;
+  --bg: oklch(0.975 0.006 85);
+  --surface: oklch(0.99 0.004 85);
+  --surface-2: oklch(0.95 0.007 85);
+  --ink: oklch(0.22 0.01 250);
+  --ink-muted: oklch(0.47 0.01 250);
+  --hairline: oklch(0.22 0.01 250 / 0.09);
+  --hairline-strong: oklch(0.22 0.01 250 / 0.17);
+  --brand: oklch(0.47 0.1 160);
+  --brand-hover: oklch(0.41 0.1 160);
+  --brand-ink: oklch(0.99 0.004 85);
+  --brand-soft: oklch(0.47 0.1 160 / 0.08);
+  --good: oklch(0.5 0.11 160);
+  --good-soft: oklch(0.5 0.11 160 / 0.1);
+  --warn: oklch(0.5 0.1 70);
+  --warn-soft: oklch(0.6 0.12 75 / 0.12);
+  --risk: oklch(0.5 0.15 25);
+  --risk-soft: oklch(0.5 0.15 25 / 0.08);
+  --stamp: oklch(0.5 0.15 25);
+  --signal: oklch(0.47 0.1 160);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* shadcn contract */
@@ -50,60 +49,32 @@
   --destructive: var(--risk);
   --border: var(--hairline-strong);
   --input: var(--hairline-strong);
-  --ring: var(--ink);
+  --ring: var(--brand);
   --radius: 0.625rem;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0b0b0c;
-  --surface: #121214;
-  --surface-2: #1a1a1d;
-  --ink: #ededef;
-  --ink-muted: #a1a1aa;
-  --hairline: rgb(237 237 239 / 0.08);
-  --hairline-strong: rgb(237 237 239 / 0.14);
-  --brand: #ededef;
-  --brand-hover: #ffffff;
-  --brand-ink: #0b0b0c;
-  --brand-soft: rgb(237 237 239 / 0.06);
-  --good: #3fd08f;
-  --good-soft: rgb(63 208 143 / 0.12);
-  --warn: #f0b44a;
-  --warn-soft: rgb(240 180 74 / 0.12);
-  --risk: #f4766a;
-  --risk-soft: rgb(244 118 106 / 0.12);
-  --stamp: #9bb2f4;
-  --signal: #7d93ff;
+  --bg: oklch(0.17 0.01 250);
+  --surface: oklch(0.205 0.011 250);
+  --surface-2: oklch(0.245 0.012 250);
+  --ink: oklch(0.94 0.005 85);
+  --ink-muted: oklch(0.7 0.008 250);
+  --hairline: oklch(0.94 0.005 85 / 0.1);
+  --hairline-strong: oklch(0.94 0.005 85 / 0.18);
+  --brand: oklch(0.72 0.12 160);
+  --brand-hover: oklch(0.78 0.12 160);
+  --brand-ink: oklch(0.17 0.01 250);
+  --brand-soft: oklch(0.72 0.12 160 / 0.12);
+  --good: oklch(0.76 0.13 160);
+  --good-soft: oklch(0.76 0.13 160 / 0.13);
+  --warn: oklch(0.8 0.12 80);
+  --warn-soft: oklch(0.8 0.12 80 / 0.13);
+  --risk: oklch(0.7 0.14 25);
+  --risk-soft: oklch(0.7 0.14 25 / 0.13);
+  --stamp: oklch(0.7 0.14 25);
+  --signal: oklch(0.72 0.12 160);
   color-scheme: dark;
-}
-
-/* The readiness pack: a crisp document sheet, always paper-light (a document on the desk). */
-.paper,
-.dark .paper {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-2: #f6f6f7;
-  --ink: #09090b;
-  --ink-muted: #5f6068;
-  --hairline: rgb(9 9 11 / 0.07);
-  --hairline-strong: rgb(9 9 11 / 0.13);
-  --brand: #09090b;
-  --brand-hover: #27272a;
-  --brand-ink: #ffffff;
-  --good: #0f7b4b;
-  --good-soft: rgb(15 123 75 / 0.09);
-  --warn: #92560a;
-  --warn-soft: rgb(180 110 20 / 0.1);
-  --risk: #c2261b;
-  --risk-soft: rgb(194 38 27 / 0.07);
-  --stamp: #1f47b8;
-  --foreground: #09090b;
-  --muted-foreground: #5f6068;
-  --card: #ffffff;
-  --border: rgb(9 9 11 / 0.13);
-  color: var(--ink);
-  color-scheme: light;
 }
 
 @theme inline {
@@ -268,3 +239,5 @@ h2.display {
 @media (prefers-reduced-motion: reduce) {
   .drawer-in, .fade-in { animation: none; }
 }
+
+@keyframes stamp { from { opacity: 0; transform: rotate(-3deg) scale(1.5); } to { opacity: 1; transform: rotate(-3deg) scale(1); } }

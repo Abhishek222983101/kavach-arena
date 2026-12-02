@@ -54,10 +54,10 @@ export function SiteHeader() {
           <ThemeToggle />
           {(
             <Link
-              href="/start"
+              href="/arena"
               className="hidden h-10 items-center gap-1.5 rounded-[3px] bg-brand px-4 text-[14px] font-medium text-brand-ink transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] sm:inline-flex"
             >
-              Check a shipment <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
+              Rob it <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
             </Link>
           )}
           <Sheet>
@@ -83,10 +83,10 @@ export function SiteHeader() {
                 </ul>
               </nav>
               <div className="border-t border-hairline p-4">
-                <SheetClose render={<Link href="/start" />} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-brand text-[15px] font-medium text-brand-ink">
-                  Check a shipment <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
+                <SheetClose render={<Link href="/arena" />} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-brand text-[15px] font-medium text-brand-ink">
+                  Rob it <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
                 </SheetClose>
-                <p className="mt-3 text-center text-[12px] text-muted-foreground">Rules as of 30 Nov 2026 · every line cites its source</p>
+                <p className="mt-3 text-center text-[12px] text-muted-foreground">Testnet qorechain-diana · every claim links to a transaction</p>
               </div>
             </SheetContent>
           </Sheet>

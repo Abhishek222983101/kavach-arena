@@ -8,13 +8,13 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } f
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "./Frame";
 import { Frame } from "./Diagram";
-import { HubDiagram, type Step } from "./HubDiagram";
+import { StepPanel, type Step } from "@/components/kavach/StepPanel";
 
 const STEPS = [
-  { n: "1", title: "Describe the shipment", text: "Product in plain words, destination, mode, FOB value and quantity. Hindi or English both work. Add the invoice and packing list if you have them." },
-  { n: "2", title: "The AI reads it", text: "Your text is screened, then matched against real tariff lines. The AI may only choose among those lines, and has to say why." },
-  { n: "3", title: "The rules decide", text: "The tariff code, destination and value run through 20 versioned rules: documents, licences, carbon-tax flags, incentives and trade-deal duty." },
-  { n: "4", title: "Your pack goes out", text: "Every line is stamped and cited: what to file on ICEGATE, what to claim from DGFT, what your UK buyer needs. Hand it to your forwarder in one click." },
+  { n: "1", title: "The owner signs a mandate", text: "Who may be paid, how much, until when. Signed with ML-DSA-87, sealed with ML-KEM-1024 to the agent's key, and checked again on chain." },
+  { n: "2", title: "The agent decides", text: "A model reads invoices and messages as untrusted data and proposes payments. It can propose anything, including what an attacker wrote." },
+  { n: "3", title: "The chain decides again", text: "The agent's window, its spending rule and the treasury's mandate check run on every call. The model can't change any of them." },
+  { n: "4", title: "Everything is signed and public", text: "Each decision is a signed receipt. Each refusal is a transaction you can open in the explorer." },
 ] as const;
 
 /** Mounts its children the first time they scroll into view, so their entrance animation is seen. */
@@ -39,8 +39,8 @@ export function HowItWorks() {
   return (
     <div>
       <Eyebrow>How it works</Eyebrow>
-      <h2 className="font-display max-w-[16ch] text-[42px] leading-[0.98] text-balance md:text-[64px]">From one sentence to a filing-ready pack.</h2>
-      <p className="mt-5 max-w-[52ch] text-[16px] leading-7 text-muted-foreground md:text-[17px]">What happens when you describe a shipment, where the rules apply, and who gets the pack. Keep scrolling; the diagram follows.</p>
+      <h2 className="font-display max-w-[16ch] text-[42px] leading-[0.98] text-balance md:text-[64px]">From a signed mandate to a refused attack.</h2>
+      <p className="mt-5 max-w-[52ch] text-[16px] leading-7 text-muted-foreground md:text-[17px]">Four steps, from the owner’s signature to the public record. Keep scrolling; the panel follows.</p>
 
       <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(300px,0.6fr)_minmax(0,1.4fr)] lg:gap-12">
         <div ref={list} className="relative pl-8 md:pl-10">
@@ -58,7 +58,7 @@ export function HowItWorks() {
                 <p className="mt-3 max-w-[44ch] text-[15px] leading-7 text-muted-foreground md:pl-7 md:text-[16px]">{s.text}</p>
                 <div className="-ml-8 mt-6 lg:hidden">
                   <WhenSeen className="min-h-[560px]">
-                    <Frame label="[ example ]"><HubDiagram step={i as Step} /></Frame>
+                    <Frame label="[ example ]"><StepPanel step={i as Step} /></Frame>
                   </WhenSeen>
                 </div>
               </div>
@@ -69,7 +69,7 @@ export function HowItWorks() {
         <div className="hidden lg:block">
           <div className="sticky top-[max(6rem,calc(50vh-290px))]">
             <p className="sr-only" data-step-label>Step {STEPS[active].n} of 4: {STEPS[active].title}</p>
-            <Frame><HubDiagram step={active} /></Frame>
+            <Frame><StepPanel step={active} /></Frame>
             <div className="mt-4 flex items-center gap-1.5" role="presentation">
               {STEPS.map((s, i) => (
                 <span key={s.n} className="h-[3px] flex-1 bg-hairline-strong">

@@ -22,28 +22,28 @@ export function LandingFooter() {
   }, []);
   if (!ff) return <div style={{ height: h }} aria-hidden />;
   return (
-    <div style={{ ["--foreground" as string]: dark ? "#ededef" : "#09090b" }}>
+    <div style={{ ["--foreground" as string]: dark ? "#ece9e1" : "#22262b" }}>
     <HalftoneWordmarkFooter
       key={dark ? "dark" : "light"}
       status={
         <span className="inline-flex items-center gap-2">
           <Mark className="size-4" />
-          <span className="size-1.5 rounded-full bg-[#3fd08f]" />
-          Rules as of 30 Nov 2026 · 20 rules · 24 official sources
+          <span className="size-1.5 rounded-full bg-[var(--good)]" />
+          Testnet qorechain-diana · 26 transactions re-checked by pnpm evidence
         </span>
       }
-      wordmark="paradigm"
+      wordmark="kavach"
       fontFamily={ff}
       monoFamily={ff}
       height={`${h}px`}
       crop={0}
-      palette={dark ? { background: "#0b0b0c", ink: "#ededef", warm: "#3fd08f" } : { background: "#f4f4f5", ink: "#18181b", warm: "#0f7b4b" }}
-      label="NiryatIQ by Team Paradigm"
-      meta="Built for LogiTHON 3.0, problem statement 2. Advisory tool; rules as of 30 Nov 2026, check the source before you file."
+      palette={dark ? { background: "#161a1f", ink: "#ece9e1", warm: "#5cc9a0" } : { background: "#ece9e1", ink: "#22262b", warm: "#1b7a55" }}
+      label="Kavach"
+      meta="A post-quantum spending firewall for AI agents on QoreChain. Testnet qorechain-diana. Built for Build Before Q-Day."
       columns={[
-        { title: "Product", links: [{ label: "Check a shipment", href: "/start" }, { label: "What you get", href: "/product" }, { label: "Pricing", href: "/pricing" }] },
-        { title: "Trust", links: [{ label: "Every source we use", href: "/sources" }, { label: "How the AI is kept honest", href: "/trust" }, { label: "Questions", href: "/trust#faq" }] },
-        { title: "Official portals", links: [{ label: "DGFT", href: "https://www.dgft.gov.in/" }, { label: "ICEGATE", href: "https://www.icegate.gov.in/" }, { label: "CBIC", href: "https://www.cbic.gov.in/" }] },
+        { title: "Product", links: [{ label: "Arena", href: "/arena" }, { label: "Treasury", href: "/treasury" }, { label: "Proof", href: "/proof" }] },
+        { title: "Build", links: [{ label: "GitHub", href: "https://github.com/Abhishek222983101/kavach-arena" }, { label: "Threat model", href: "https://github.com/Abhishek222983101/kavach-arena/blob/main/THREAT_MODEL.md" }, { label: "Limits", href: "https://github.com/Abhishek222983101/kavach-arena/blob/main/LIMITS.md" }] },
+        { title: "QoreChain", links: [{ label: "Build Before Q-Day", href: "https://build.qorechain.io" }, { label: "Docs", href: "https://docs.qorechain.io" }, { label: "Explorer", href: "https://dashboard.qorechain.io/explorer" }] },
       ]}
     />
     </div>
