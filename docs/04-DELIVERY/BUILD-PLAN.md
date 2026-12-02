@@ -206,7 +206,7 @@ DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (
 - [x] **P7.3 Arena:** Take panel (6 attack cards, each → result card with transaction link and refusal reason), Talk panel (chat + model select + guard toggle + plan / tool-call view), scoreboard + recent attempts, share card.
 - [x] **P7.4 Treasury:** balances, the active mandate (payees, caps, remaining), the policy card (window limits + rule JSON + authenticator expiry), the agent run log (tool-call UI), the owner-only panel (instructions for CLI / QoreX).
 - [x] **P7.5 Proof:** requirement table → transactions; receipts verifier (runs in the browser); drill panel (0 of 410, balances live); kits list.
-- [~] **P7.6 QA** (done: screenshots light/dark/390 px reviewed, axe 0 serious on 4 pages x 2 themes, shell-content grep clean; NOT done: `impeccable detect` (command was blocked in this session), side-by-side with competitor screenshots):
+- [x] **P7.6 QA**: screenshots light/dark/390 px reviewed; axe 0 serious on 4 pages x 2 themes; shell-content grep clean; `impeccable detect` run against the live pages and its findings fixed (cream background replaced by a cool vault-steel paper, auto-scrolling marquee removed, line lengths capped, heading levels fixed). Competitor comparison done by text (Exa scan of Invoice Leash, AgentGuard PQ, Q-Guard Agent, see DECISIONS D-B28).
   - `node tools/shoot.mjs docs/screens/p7 / /arena /treasury /proof light` + dark + 390 px
   - compare with Steward and Peal Bidder screenshots
   - `npx impeccable detect`
@@ -214,11 +214,11 @@ DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (
 
 ## P8: Ops and quality (60 min) ★★☆☆☆
 - [x] **P8.1 GitHub Actions cron:** `sentinel.yml` (*/10) and `treasurer.yml` (hourly) → POST with `CRON_SECRET`.
-- [~] **P8.2 Telegram alerts**: CUT (cut line 1). The sentinel writes alerts to the `alerts` table and exposes them via the MCP/Treasury views.
+- [x] **P8.2 Telegram alerts**: implemented (`server/alerts.ts`, 4 tests); sends when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set (owner creates the bot), otherwise alerts stay in the `alerts` table.
 - [x] **P8.3 `packages/mcp`** + `/api/mcp` (cut line 5); test with `npx @modelcontextprotocol/inspector`.
-- [~] **P8.4 `tools/verify-go`**: CUT (cut line 4), not attempted; Q8 stays open.
+- [x] **P8.4 `tools/verify-go`**: built on the QoreChain custody kit and qoresign Go modules; 21 of 21 native proof transactions verify (secp256k1 + ML-DSA-87; key registrations: secp256k1 + proof of possession); `TAMPER=1` makes all 21 fail; CI job added.
 - [x] **P8.5 QoreScan CBOM** in CI (`npx @qorechain/qorescan scan --network testnet --out cbom.json`); gitleaks; `pnpm audit`.
-- [~] **P8.6 Security pass** (done by hand: client-IP derivation, constant-time cron auth, `ws` advisory fixed via override, gitleaks + `pnpm audit` in CI, secrets server-only grep; NOT run: the `/security-review` skill, Trail of Bits `insecure-defaults`): Trail of Bits `insecure-defaults` + `/security-review`; fix highs.
+- [x] **P8.6 Security pass**: manual review of routes, SQL, SSRF, secrets and auth (no highs; hardening listed in DECISIONS D-B22/D-B26); Slither run (3 expected results, reviewed in SECURITY.md); `ws` advisory fixed; gitleaks and `pnpm audit` in CI. The `/security-review` skill could not run (it needs `origin/HEAD`), so the same review was done by hand.
 - [x] **P8.7 Deploy production** on Vercel; env set; migration run; `/api/health` green.
 
 ## P9: Ship (90 min) ★★☆☆☆ (by 23:00 IST)

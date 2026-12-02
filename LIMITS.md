@@ -19,6 +19,10 @@ Written from what we observed on 2 Dec 2026. Anything not listed here is not cla
 - **K1 attacks outside the agent's window** are rejected by the node before a transaction exists, so there is no hash. We show the node's own message and the window counters.
 - The window **count, value and duration** limits were shown on small windows of the owner account, and key expiry with a short-lived key (since revoked). The agent's production window was not used up for tests.
 
+## Verification depth, stated plainly
+- Contract properties are **fuzzed** (5,000 random cases each) and invariant-tested, and Slither was run. They are **not** symbolic proofs: we tried Halmos, it could not run our test base, and we did not substitute claims for it. There is no mutation testing.
+- `pnpm fuzz` simulates ~1,000 randomized attacks with `eth_call` (no gas). It shows the deployed contract refuses them; it is not the same as 1,000 broadcast transactions.
+
 ## Not claimed
 - Mainnet behaviour. The abstract-account module is testnet-only today; the fest testnet uses test tokens with no value.
 - Multiple owners, multisig, or recovery. One owner key.
