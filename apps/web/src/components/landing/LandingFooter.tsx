@@ -22,7 +22,7 @@ export function LandingFooter() {
   }, []);
   if (!ff) return <div style={{ height: h }} aria-hidden />;
   return (
-    <div style={{ ["--foreground" as string]: dark ? "#ece9e1" : "#22262b" }}>
+    <div style={{ ["--foreground" as string]: dark ? "#e8eeea" : "#1f2a26" }}>
     <HalftoneWordmarkFooter
       key={dark ? "dark" : "light"}
       status={
@@ -37,7 +37,7 @@ export function LandingFooter() {
       monoFamily={ff}
       height={`${h}px`}
       crop={0}
-      palette={dark ? { background: "#161a1f", ink: "#ece9e1", warm: "#5cc9a0" } : { background: "#ece9e1", ink: "#22262b", warm: "#1b7a55" }}
+      palette={dark ? { background: "#161a1f", ink: "#ece9e1", warm: "#5cc9a0" } : { background: "#e8eeea", ink: "#1f2a26", warm: "#1b7a55" }}
       label="Kavach"
       meta="A post-quantum spending firewall for AI agents on QoreChain. Testnet qorechain-diana. Built for Build Before Q-Day."
       columns={[

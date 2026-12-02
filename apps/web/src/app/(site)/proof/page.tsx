@@ -14,7 +14,7 @@ export default function Page() {
     <div className="mx-auto w-full max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
       <p className="font-mono text-[12px] text-muted-foreground">Proof · testnet qorechain-diana</p>
       <h1 className="font-display mt-3 max-w-[16ch] text-[44px] leading-[0.98] md:text-[72px]">Every claim has a transaction.</h1>
-      <p className="mt-4 max-w-[62ch] text-[16px] leading-7 text-muted-foreground">
+      <p className="mt-4 max-w-[68ch] text-[16px] leading-7 text-muted-foreground">
         Below, each requirement is mapped to the transactions that prove it: {p.summary.transactions} on chain, plus {p.summary.recorded} node responses that never become a transaction. Press a button and the server fetches the transaction from QoreChain and re-derives the verdict. Or run <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[13px]">pnpm evidence</code> yourself; it needs no keys.
       </p>
 

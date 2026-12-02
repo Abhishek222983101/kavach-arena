@@ -9,7 +9,9 @@
     "lint": "pnpm -r lint",
     "test": "pnpm -r --if-present test",
     "evidence": "tsx scripts/evidence.ts",
-    "proof": "tsx scripts/proof.ts"
+    "proof": "tsx scripts/proof.ts",
+    "evidence:go": "cd tools/verify-go && go run .",
+    "fuzz": "tsx scripts/fuzz-attacks.ts"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

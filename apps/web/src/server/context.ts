@@ -16,7 +16,8 @@ const dep = () => { const t = read("deployments/diana.json"); return t ? JSON.pa
 
 export type Ctx = Awaited<ReturnType<typeof build>>;
 let memo: Promise<Ctx> | undefined;
-export const ctx = () => (memo ??= build());
+/** Built once per instance. A failed build is not cached, so a transient error on a cold start cannot poison the instance. */
+export const ctx = () => (memo ??= build().catch((e) => { memo = undefined; throw e; }));
 
 async function build() {
   const d = createDb();

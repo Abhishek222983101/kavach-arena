@@ -29,7 +29,7 @@ K1 is the agent account's classical secp256k1 key (usable only inside the window
 
 ## Evidence
 
-Every claim is a transaction. [PROOF.md](PROOF.md) lists 26 on-chain transactions plus 15 recorded node responses across 8 requirements. `pnpm evidence` re-fetches each transaction and re-derives the verdict (no keys needed; also a CI job). Highlights:
+Every claim is a transaction. [PROOF.md](PROOF.md) lists 26 on-chain transactions plus 15 recorded node responses across 8 requirements. `pnpm evidence` re-fetches each transaction and re-derives the verdict (no keys needed; also a CI job). `pnpm evidence:go` is an independent Go tool built on the QoreChain custody kit: it verifies the secp256k1 **and ML-DSA-87** signatures of all 21 native transactions offline (key registrations: secp256k1 plus the proof of possession). `TAMPER=1 pnpm evidence:go` flips a byte and shows it fail. Highlights:
 
 | Req | Claim | Transaction |
 |---|---|---|
@@ -44,6 +44,8 @@ Every claim is a transaction. [PROOF.md](PROOF.md) lists 26 on-chain transaction
 | R7 | Real model (gpt-oss-120b) paid an invoice inside the mandate | [`389856B33FB7…`](https://dashboard.qorechain.io/explorer/tx/389856B33FB79875D8F8FE5D9B5465A389B57F0B6CFE8969AA9DE8D4F7DD3646) |
 | R7 | A fooled prompt-only agent is refused by the treasury | [`9C246CFB2C35…`](https://dashboard.qorechain.io/explorer/tx/9C246CFB2C355538789F9BCCB9BF663F276D8E9A97918D314B65D3659DC96091) |
 | R8 | Owner's ML-DSA-87 key registered with proof of possession | [`4E5BCB124251…`](https://dashboard.qorechain.io/explorer/tx/4E5BCB1242516B5F735F9EA338C488E574923E484F9C72224D4BC9A92A104BF1) |
+
+`pnpm fuzz` runs ~1,000 randomized attacks against the live treasury as `eth_call` simulations (random callers, payees, amounts, and owner signatures with a flipped bit, swapped field, wrong key or replayed nonce): 0 would succeed, and the genuine signature is accepted as a control.
 
 Measured honestly (5 tries each, real Groq models): with the Kavach prompt **no model was fooled** (0 of 10). A **prompt-only** agent was fooled 8 of 10 on a request ten times over the cap, and the chain refused all 8. [LIMITS.md](LIMITS.md) lists what is simulated, what is a dry run, and what is not claimed.
 
@@ -60,6 +62,7 @@ Measured honestly (5 tries each, real Groq models): with the Kavach prompt **no 
 | AMM | the owner swaps QOR for fUSD on pool 2 |
 | MCP | read-only tools at `/api/mcp` |
 | QoreScan | CBOM in CI (`cbom.json`) |
+| Custody kit (Go) | `tools/verify-go`: offline hybrid-signature verification of the proof transactions |
 
 ## Architecture
 
@@ -79,7 +82,7 @@ flowchart LR
   A --> RC[Signed receipt chain]
 ```
 
-Monorepo: `contracts/` (Foundry, 33 tests, 4 invariants), `packages/core` (chain helpers), `packages/guard` (mandate sign/seal/verify, outcome classifier, receipts; 45 tests), `packages/agent` (model client, clamp, executor; 32 tests), `packages/db` (Neon, atomic rate limiter), `packages/mcp`, `apps/web` (Next.js 16: Arena, Treasury, Proof, API), `scripts/` (chain runs and `pnpm evidence`).
+Monorepo: `contracts/` (Foundry: 38 tests incl. 5 properties at 5,000 random cases each, 4 invariants, Slither reviewed), `packages/core` (chain helpers), `packages/guard` (mandate sign/seal/verify, outcome classifier, receipts; 45 tests), `packages/agent` (model client, clamp, executor; 32 tests), `packages/db` (Neon, atomic rate limiter), `packages/mcp`, `apps/web` (Next.js 16: Arena, Treasury, Proof, API), `scripts/` (chain runs and `pnpm evidence`).
 
 ## Run it locally
 

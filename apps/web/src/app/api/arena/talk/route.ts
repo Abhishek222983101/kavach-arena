@@ -1,3 +1,4 @@
+export const maxDuration = 60;
 import { z } from "zod";
 import { route } from "@/server/route";
 import { doTalk } from "@/server/arena";

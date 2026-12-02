@@ -580,5 +580,55 @@
     "path": "K2 via relayer",
     "proves": "the agent (planned by qwen3.8-27b) paid Northwind Data's invoice inside the owner's mandate",
     "at": "2026-12-02T13:20:56.329Z"
+  },
+  "fuzz-attacks": {
+    "treasury": "0xEeea8B99f77e8c516DAd68e352DB522486516ae6",
+    "simulation": "eth_call against the live treasury (no gas, no state change)",
+    "pay": {
+      "total": 600,
+      "outsideMandate": 584,
+      "outsideWouldPay": 0,
+      "insideMandate": 16,
+      "insideAccepted": 8,
+      "unreadable": 0
+    },
+    "setMandate": {
+      "total": 400,
+      "wouldAccept": 0,
+      "byKind": {
+        "random signature": {
+          "n": 57,
+          "wouldAccept": 0
+        },
+        "truncated or extended signature": {
+          "n": 57,
+          "wouldAccept": 0
+        },
+        "flipped signature bit": {
+          "n": 58,
+          "wouldAccept": 0
+        },
+        "signed one mandate, sent another": {
+          "n": 57,
+          "wouldAccept": 0
+        },
+        "wrong public key": {
+          "n": 57,
+          "wouldAccept": 0
+        },
+        "expired or changed deadline": {
+          "n": 57,
+          "wouldAccept": 0
+        },
+        "replayed nonce": {
+          "n": 57,
+          "wouldAccept": 0
+        }
+      },
+      "control": "ok",
+      "unreadable": 0
+    },
+    "proves": "randomized attacks outside the mandate never succeed; the genuine owner signature does, so the harness is not trivially reverting",
+    "at": "2026-12-02T16:16:13.160Z"
   }
 }

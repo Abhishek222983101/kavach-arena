@@ -39,8 +39,8 @@ export function ProofTable({ requirements, generatedAt }: { requirements: Req[];
       </div>
       {requirements.map((r) => (
         <section key={r.id} className="mt-12" aria-labelledby={`req-${r.id}`}>
-          <h3 id={`req-${r.id}`} className="text-[22px] font-medium tracking-[-0.01em]"><span className="mr-2 font-mono text-[14px] text-muted-foreground">{r.id}</span>{r.title}</h3>
-          <p className="mt-1 max-w-[70ch] text-[15px] leading-6 text-muted-foreground">{r.text}</p>
+          <h2 id={`req-${r.id}`} className="text-[22px] font-medium tracking-[-0.01em]"><span className="mr-2 font-mono text-[14px] text-muted-foreground">{r.id}</span>{r.title}</h2>
+          <p className="mt-1 max-w-[68ch] text-[15px] leading-6 text-muted-foreground">{r.text}</p>
           <ul className="mt-4 divide-y divide-hairline rounded-[14px] border border-hairline-strong bg-surface">
             {r.items.map((i, k) => {
               const x = i.hash ? v[i.hash] : undefined;
@@ -48,7 +48,7 @@ export function ProofTable({ requirements, generatedAt }: { requirements: Req[];
                 <li key={k} className="grid gap-2 p-4 md:grid-cols-[1fr_auto] md:items-center md:gap-6">
                   <div className="min-w-0">
                     <p className="text-[15px] leading-6">{i.label}</p>
-                    {i.check === "tx" ? <Hash hash={i.hash} className="mt-1" /> : <p className="mt-1 break-words font-mono text-[12px] leading-5 text-muted-foreground"><span className="uppercase">Recorded node response: </span>{String(i.text).slice(0, 200)}</p>}
+                    {i.check === "tx" ? <Hash hash={i.hash} className="mt-1" /> : <p className="mt-1 max-w-[72ch] break-words font-mono text-[12px] leading-5 text-muted-foreground"><span className="uppercase">Recorded node response: </span>{String(i.text).slice(0, 200)}</p>}
                     {x && x !== "running" && <p className={cn("mt-1 text-[13px]", x.ok ? "text-[var(--good)]" : "text-[var(--risk)]")}>{x.ok ? "Matches: " : "Differs: "}{x.got}</p>}
                   </div>
                   {i.check === "tx" ? (

@@ -1,3 +1,4 @@
+export const maxDuration = 60;
 import { route } from "@/server/route";
 import { mcp } from "@/server/mcp";
 

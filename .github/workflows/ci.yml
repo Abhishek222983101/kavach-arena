@@ -41,3 +41,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Re-check every proof transaction against the live testnet
         run: pnpm evidence
+  verify-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: tools/verify-go/go.mod, cache-dependency-path: tools/verify-go/go.sum }
+      - name: Independent hybrid-signature check of every native proof transaction (QoreChain custody kit)
+        run: cd tools/verify-go && go vet ./... && go run .

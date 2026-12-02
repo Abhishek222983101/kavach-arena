@@ -1,34 +1,30 @@
-import { Marquee } from "@/components/ui/marquee";
-
 const ITEMS = [
   ["QoreChain SDK", "hybrid transactions"],
   ["ML-DSA-87", "owner mandate signatures"],
   ["ML-KEM-1024", "sealed orders to the agent"],
   ["QoreSign", "pqcVerify in the treasury"],
-  ["QoreSeal", "agent encryption key on chain"],
+  ["QoreSeal", "agent key on chain"],
   ["EVM windows", "scoped, 24 hours"],
   ["Smart accounts", "linked key, spending rule"],
   ["AMM", "owner swaps QOR for fUSD"],
-  ["MCP", "read-only tools for agents"],
+  ["MCP", "read-only tools"],
   ["QoreScan", "CBOM in CI"],
-  ["QoreX", "owner wallet"],
 ];
 
+/** The QoreChain kits we use. Static on purpose: nothing here moves on its own. */
 export function SourceMarquee() {
   return (
     <section aria-label="QoreChain kits used" className="border-t border-hairline">
-      <div className="mx-auto flex w-full max-w-[1200px] items-center gap-6 border-x border-hairline py-5 pl-5 md:pl-10">
-        <p className="hidden shrink-0 text-[13px] text-muted-foreground md:block">Built on</p>
-        <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <Marquee pauseOnHover className="[--duration:48s] [--gap:0.75rem] p-0">
-            {ITEMS.map(([who, what]) => (
-              <span key={who} className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1.5 text-[13px] whitespace-nowrap">
-                <span className="font-medium">{who}</span>
-                <span className="text-muted-foreground">{what}</span>
-              </span>
-            ))}
-          </Marquee>
-        </div>
+      <div className="mx-auto w-full max-w-[1200px] border-x border-hairline px-5 py-6 md:px-10">
+        <p className="text-[13px] text-muted-foreground">Built on QoreChain</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {ITEMS.map(([who, what]) => (
+            <li key={who} className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1.5 text-[13px]">
+              <span className="font-medium">{who}</span>
+              <span className="text-muted-foreground">{what}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

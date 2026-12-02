@@ -2,12 +2,14 @@
 import { SCENARIOS, runAgent, type ModelKey } from "@kavach/agent";
 import { ctx } from "./context";
 import { mandateView, treasuryState } from "./chain";
+import { formatAlert, sendTelegram, type Severity } from "./alerts";
 
 async function alertOnce(kind: string, severity: string, body: string) {
   const c = await ctx();
   const dup = await c.d.sql.query("select 1 from alerts where kind = $1 and created_at > now() - interval '1 hour' limit 1", [kind]);
   if (dup.length) return false;
-  await c.d.sql.query("insert into alerts(kind, severity, body) values ($1, $2, $3)", [kind, severity, body]);
+  const [row] = await c.d.sql.query("insert into alerts(kind, severity, body) values ($1, $2, $3) returning id", [kind, severity, body]);
+  if (await sendTelegram(formatAlert(kind, severity as Severity, body))) await c.d.sql.query("update alerts set sent_at = now() where id = $1", [row!.id]);
   return true;
 }
 

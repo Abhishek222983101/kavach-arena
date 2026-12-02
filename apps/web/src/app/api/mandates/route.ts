@@ -1,3 +1,4 @@
+export const maxDuration = 60;
 import { z } from "zod";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { verifyEnvelope } from "@kavach/guard";

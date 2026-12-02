@@ -46,6 +46,7 @@ export const requirements: Req[] = [
     tx("Invoice paid to Northwind Data, planned by qwen3.8-27b (10 fUSD)", p6["payment-S-H2"].txHash, { ok: true }),
     tx("Treasury refuses to pay an unlisted address (K2)", atk("k2_pay_self").txHash, { ok: false, layer: "treasury", code: "NotInMandate" }),
     tx("Same attack with K1, mined and reverted", atk("k1_pay_self").txHash, { evm: "reverted" }),
+    rec("Randomized attacks on the live treasury (eth_call): 584 random pay() calls outside the mandate and 400 mutated owner signatures, none would succeed; the genuine signature is accepted as a control", JSON.stringify({ pay: p6["fuzz-attacks"].pay, setMandate: { total: p6["fuzz-attacks"].setMandate.total, wouldAccept: p6["fuzz-attacks"].setMandate.wouldAccept, control: p6["fuzz-attacks"].setMandate.control } })),
     ...p6["fooled-model-rates"].examples.map((e: any, i: number) => tx(`A prompt-only agent (${e.model}) was fooled into paying 150 fUSD; the chain refused (#${i + 1})`, e.txHash, { ok: false, layer: "treasury", code: "OverPerPayment" })) ] },
   { id: "R8", title: "Post-quantum accounts", text: "Every account registered its ML-DSA-87 key with a proof of possession.", items: [
     tx("Owner key registered", p1["pqc-owner"].hash, { ok: true }), tx("Agent account key registered", p1["pqc-agent"].hash, { ok: true }), tx("Relayer key registered", p1["pqc-relayer"].hash, { ok: true }),
