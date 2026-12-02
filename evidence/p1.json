@@ -137,5 +137,20 @@
     "fusdAfter": "7608857",
     "proves": "owner swapped QOR for fUSD on AMM pool 2 (AMM feature; funds the treasury with fUSD)",
     "at": "2026-12-02T12:26:37.250Z"
+  },
+  "s3-owner-swap-35qor": {
+    "hash": "1ECF953F87079A4DB09C29DCE8A0BA981E1DF18C170E834A185E140E1296AC74",
+    "code": 0,
+    "fusdBefore": "7608857",
+    "fusdAfter": "34027156",
+    "proves": "owner swapped QOR for fUSD on AMM pool 2 (AMM feature; funds the treasury with fUSD)",
+    "at": "2026-12-02T12:31:52.304Z"
+  },
+  "kem-agent-sealkeys": {
+    "account": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+    "hash": "11BB5E094BDAEF4344F7C43F79D33468853094A145563971B43E7E69FFDC1513",
+    "code": 0,
+    "proves": "agent's ML-KEM-1024 key (derived with QoreSeal) registered; replaces the earlier key",
+    "at": "2026-12-02T12:36:23.077Z"
   }
 }

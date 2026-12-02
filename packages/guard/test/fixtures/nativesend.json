@@ -1,0 +1,7 @@
+{
+ "txhash": "7F00C2C8767AA0C30E13EACBD1380956CEA203216AC8B0CC18C805CE40A84460",
+ "code": 10,
+ "codespace": "abstractaccount",
+ "raw_log": "failed to execute message; message index: 0: linked key is not permitted to \"send\": authenticator not permitted for this action",
+ "events": []
+}

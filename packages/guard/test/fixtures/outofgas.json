@@ -1,0 +1,7 @@
+{
+ "txhash": "89C38FF18C37A098B6B43970E34502D6EFA23C0E005CF0E1DBD3B41F997014A3",
+ "code": 11,
+ "codespace": "sdk",
+ "raw_log": "out of gas in location: WritePerByte; gasWanted: 200000, gasUsed: 200891: out of gas",
+ "events": []
+}

@@ -97,14 +97,14 @@ Architecture: §1, §11, INTEGRATIONS.md. **Every result goes into DECISIONS.md 
 
 **P1 gate:** 4 spikes resolved, every account funded and registered, transaction hashes in `evidence/p1.json`.
 
-## P2: `KavachTreasury.sol` (90 min) ★★★★☆
+## P2: `KavachTreasury.sol` (90 min) ★★★★☆ ✅ 2 Dec (treasury `0xeeea8b99f77e8c516dad68e352db522486516ae6`; 33 forge tests incl. 4 invariants, 97.9% line coverage)
 Architecture: §9.1. Patterns from our drill-entry vault, https://github.com/Abhishek222983101/kavach-vault (`src/KavachVault.sol`; our own code; credit in README).
 
-- [ ] **P2.1 Contract.**
+- [x] **P2.1 Contract.**
   - Write `Mandate` decoding, `setMandate`, `pay`, `revokeMandate`, `freeze/unfreeze`, deposits, views, errors and events as in architecture §9.1.
   - Domain: `0xFF ‖ "KAVACH-TREASURY-v1"`.
   - Rules: no owner `msg.sender` paths, no upgradeability, a reentrancy guard, checks-effects-interactions.
-- [ ] **P2.2 Tests.**
+- [x] **P2.2 Tests.**
   - `MockPQC.sol` at `0x…0a01` / `0x…0a02` via `vm.etch`.
   - Unit tests for each error.
   - Fuzz on `amount` vs `perPayment` / `budget`.
@@ -115,27 +115,27 @@ Architecture: §9.1. Patterns from our drill-entry vault, https://github.com/Abh
     - I4 a replayed nonce is rejected
     - I5 only the agent can call `pay`
   - Acceptance: `forge test` green, coverage ≥ 90% lines on the contract.
-- [ ] **P2.3 Real-signature test.** Fork test (`--fork-url $EVM_RPC_URL`) with a real ML-DSA-87 signature from `@qorechain/pqc` → `setMandate` succeeds, and a tampered byte → `BadSignature`.
-- [ ] **P2.4 Deploy.**
+- [x] **P2.3 Real-signature test (done live, stronger than a fork test).** `scripts/live-sig-test.ts` against the deployed treasury: contract `messageFor` == library bytes; a real ML-DSA-87 owner signature accepted; raised budget, wrong nonce and a flipped bit each refused `BadSignature` (evidence/p2.json `p2.3-live-signature`).
+- [x] **P2.4 Deploy.**
   - Owner opens an **unscoped** window → `forge script Deploy` (constructor: owner pk + account, agent account 0x, daily cap).
   - Fund it: 150 QOR + fUSD.
   - Owner then opens a **scoped** window for owner ops (targets: treasury).
   - Evidence: deploy transaction, `eth_getCode` size.
-- [ ] **P2.5a Agent window.** Owner (A's ML-DSA half) opens A's production window: `allowedTargets=[treasury]`, `maxTxs=200`, `maxValue=20 QOR`, `blocks=17280`. Re-open daily before expiry (sentinel alert). Evidence: window tx + REST window read.
-- [ ] **P2.5 Final rule.** Re-run the link or rule update with `allowed_evm_calls: ["0x<treasury>/0x<pay selector>"]` and limits sized to the demo (per-tx 1 uqor since `pay` moves contract funds, not account funds; the value cap is enforced in the treasury).
+- [x] **P2.5a Agent window.** Owner (A's ML-DSA half) opens A's production window: `allowedTargets=[treasury]`, `maxTxs=200`, `maxValue=20 QOR`, `blocks=17280`. Re-open daily before expiry (sentinel alert). Evidence: window tx + REST window read.
+- [x] **P2.5 Final rule.** Re-run the link or rule update with `allowed_evm_calls: ["0x<treasury>/0x<pay selector>"]` and limits sized to the demo (per-tx 1 uqor since `pay` moves contract funds, not account funds; the value cap is enforced in the treasury).
   - Record the rule JSON in DECISIONS.
   - Acceptance: `GET …/accounts/{agentAcct}` shows the rule.
 
 ## P3: `@kavach/guard` (90 min) ★★★★☆
 Architecture: §9.2, §11; INTEGRATIONS.md.
 
-- [ ] **P3.1 Canonical mandate encoding** (`packages/core/mandate.ts`): zod schema, `encode()` gives bytes identical to the Solidity decoding. Golden-vector test shared with Foundry (`contracts/test/vectors/mandate.json`).
-- [ ] **P3.2 Sign, seal, open.** QoreSign hybrid sign; QoreSeal `seal({mode:'mlkem', recipients:[{mlkemPublicKey: agentKem}]})` / `open`. Tests: round-trip; tamper → fail.
-- [ ] **P3.3 Verify with stable codes.** Owner key read on chain (REST `/qorechain/pqc/v1/account/{owner}`, cached 60 s); nonce store (DB table or memory in tests). Codes: `M-OK, M-FORGED, M-TAMPERED, M-REPLAYED, M-EXPIRED, M-WRONG-CHAIN, M-WRONG-AGENT, M-CLASSICAL-ONLY, M-UNKNOWN-OWNER`. One test per code.
-- [ ] **P3.4 `execute()` + `classify()`.** Authorization signing, `auth_nonce` fetch, `executeEvmMsg`. `classify(txResponse)` → `{ok, code, reason, revertData}`; decodes `abstractaccount_execution_failed`, rule codes 5/10/11 and treasury revert selectors.
+- [x] **P3.1 Canonical mandate encoding** (`packages/core/mandate.ts`): zod schema, `encode()` gives bytes identical to the Solidity decoding. Golden-vector test shared with Foundry (`contracts/test/vectors/mandate.json`).
+- [x] **P3.2 Sign, seal, open.** QoreSign hybrid sign; QoreSeal `seal({mode:'mlkem', recipients:[{mlkemPublicKey: agentKem}]})` / `open`. Tests: round-trip; tamper → fail.
+- [x] **P3.3 Verify with stable codes.** Owner key read on chain (REST `/qorechain/pqc/v1/account/{owner}`, cached 60 s); nonce store (DB table or memory in tests). Codes: `M-OK, M-FORGED, M-TAMPERED, M-REPLAYED, M-EXPIRED, M-WRONG-CHAIN, M-WRONG-AGENT, M-CLASSICAL-ONLY, M-UNKNOWN-OWNER`. One test per code.
+- [x] **P3.4 `execute()` + `classify()`.** Authorization signing, `auth_nonce` fetch, `executeEvmMsg`. `classify(txResponse)` → `{ok, code, reason, revertData}`; decodes `abstractaccount_execution_failed`, rule codes 5/10/11 and treasury revert selectors.
   - Tests: recorded tx JSON fixtures from P1.5.
-- [ ] **P3.5 Receipts.** `append`, `verifyChain` (ML-DSA-87 via `@noble/post-quantum` so the same code runs in the browser). Tests: 3-entry chain; a broken link is detected.
-- [ ] **P3.6 Link helper.** `link()` wrapping `linkAuthenticatorMsgs` + the possession proof; used by `scripts/link.ts`.
+- [x] **P3.5 Receipts.** `append`, `verifyChain` (ML-DSA-87 via `@noble/post-quantum` so the same code runs in the browser). Tests: 3-entry chain; a broken link is detected.
+- [x] **P3.6 Link helper.** `link()` wrapping `linkAuthenticatorMsgs` + the possession proof; used by `scripts/link.ts`.
 
 **Gate:** about 60 tests green; `pnpm --filter @kavach/guard build` produces ESM and types.
 

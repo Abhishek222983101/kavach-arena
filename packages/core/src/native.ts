@@ -49,10 +49,10 @@ export async function broadcastRaw(tx: Uint8Array, { wait = true } = {}): Promis
   return { ...out, deliverCode: null, log: "not found after waiting" };
 }
 
-export type SignOpts = { gas?: number; feeUqor?: number; mode?: "hybrid" | "classical"; granter?: string; memo?: string; sequence?: bigint };
+export type SignOpts = { gas?: number; feeUqor?: number; mode?: "hybrid" | "classical"; granter?: string; memo?: string; sequence?: bigint; registry?: any };
 export async function signMsgs(a: Account, messages: any[], o: SignOpts = {}) {
-  const { gas = 400000, feeUqor, mode = "hybrid", granter, memo = "", sequence } = o;
-  const signer = new EthNativeSigner(a.acct, { signMode: mode, rest: REST });
+  const { gas = 400000, feeUqor, mode = "hybrid", granter, memo = "", sequence, registry } = o;
+  const signer = new EthNativeSigner(a.acct, { signMode: mode, rest: REST, ...(registry ? { registry } : {}) });
   const info = await authInfo(a.address);
   const fee = stdFee(gas, feeUqor ?? Math.ceil(gas * 0.1) + 1000, granter);
   const signBytesVersion = mode === "hybrid" ? await signer.resolveSignBytesVersion(CHAIN_ID) : undefined;

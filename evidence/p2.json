@@ -1,0 +1,99 @@
+{
+  "owner-window-unscoped": {
+    "hash": "3FA9B17796362934A92EF14802E24D035C14C8B26B42789037DA6B4F47613936",
+    "code": 0,
+    "proves": "owner opened an unscoped EVM window to deploy the treasury",
+    "at": "2026-12-02T12:32:14.844Z"
+  },
+  "deploy-treasury": {
+    "evmHash": "0x7f29f8a25ef64133dd6fb37de2f11c8c8f56d63046d4d7d547bcaffd877870ab",
+    "address": "0xeeea8b99f77e8c516dad68e352db522486516ae6",
+    "codeBytes": 8474,
+    "gasUsed": "2000000",
+    "proves": "KavachTreasury deployed (constructor verified the owner's ML-DSA-87 key through pqcKeyStatus)",
+    "at": "2026-12-02T12:32:18.119Z"
+  },
+  "fund-treasury-fusd": {
+    "evmHash": "0xc623b18e7ad2f31277227eb9ff4b572a077a2ad9cf646c7781e8bfba0f5dac20",
+    "status": "reverted",
+    "treasuryFusd": "0",
+    "proves": "treasury funded with fUSD",
+    "at": "2026-12-02T12:32:19.705Z"
+  },
+  "convert-fusd": {
+    "hash": "3B622DE024A60B2689F6C74089465A4CCEA8AE20CCBCA8ACAA6E5752EAD2A1D0",
+    "code": 0,
+    "amount": "34027156",
+    "proves": "owner converted fUSD bank coin to ERC-20 form (the treasury is funded with the ERC-20)",
+    "at": "2026-12-02T12:33:51.892Z"
+  },
+  "fund-treasury-fusd-ok": {
+    "evmHash": "0x8912512d5eeb8c8d1bc090f95429f9b7b0d9dc456b2b993e62c413713136ce14",
+    "status": "success",
+    "treasuryFusd": "30000000",
+    "proves": "treasury funded with fUSD (ERC-20 form)",
+    "at": "2026-12-02T12:34:08.632Z"
+  },
+  "agent-window": {
+    "hash": "7CEE4F700CCD6857328073980AF1E4B744C8738E3A8F954A8B7EA853D6C8F750",
+    "code": 0,
+    "window": {
+      "blocks": 17280,
+      "maxTxs": 200,
+      "maxValueUqor": 20000000,
+      "allowedTargets": [
+        "0xEeea8B99f77e8c516DAd68e352DB522486516ae6"
+      ]
+    },
+    "record": {
+      "found": true,
+      "live": true,
+      "opened_height": "11146736",
+      "expiry_height": "11164016",
+      "max_txs": "200",
+      "used_txs": "0",
+      "max_value": "20000000",
+      "used_value": "0",
+      "remaining_blocks": "17279",
+      "remaining_txs": "200",
+      "remaining_value": "20000000",
+      "native_only": false,
+      "allowed_targets": [
+        "0xeeea8b99f77e8c516dad68e352db522486516ae6"
+      ],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    },
+    "proves": "agent account A runs inside a scoped EVM window: target = treasury, 200 txs, 20 QOR fee budget, about 24 h",
+    "at": "2026-12-02T12:34:41.705Z"
+  },
+  "k2-rule-final": {
+    "hash": "A48E991A992AD24C7AFE2E81F8C741A108E6C93A99FA7B591B424D7FF5026AE0",
+    "code": 0,
+    "rule": {
+      "id": "k2",
+      "enabled": true,
+      "perTxLimit": "1",
+      "dailyLimit": "1",
+      "allowedDenoms": [
+        "uqor"
+      ],
+      "allowedEvmCalls": [
+        "0xEeea8B99f77e8c516DAd68e352DB522486516ae6/0x3175f252"
+      ]
+    },
+    "proves": "K2 may call only Treasury.pay(uint64,address,uint128) with per-tx and daily limit of 1 uqor",
+    "at": "2026-12-02T12:34:45.638Z"
+  },
+  "p2.3-live-signature": {
+    "treasury": "0xEeea8B99f77e8c516DAd68e352DB522486516ae6",
+    "messageForMatchesLibrary": true,
+    "realSignature": "accepted",
+    "tamperedMandate": "BadSignature",
+    "wrongNonce": "BadSignature",
+    "flippedBit": "BadSignature",
+    "proves": "a real ML-DSA-87 owner signature is accepted by the deployed treasury and every tampered variant is refused (eth_call, no state change)",
+    "at": "2026-12-02T12:40:08.623Z"
+  }
+}

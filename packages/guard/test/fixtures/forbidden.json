@@ -1,0 +1,38 @@
+{
+ "txhash": "8244A0618C9AD6547218DAD0B5BE43AFD9CD39FA4FDEB63FCEDD4042330DA999",
+ "code": 0,
+ "codespace": "",
+ "raw_log": "",
+ "events": [
+  {
+   "type": "abstractaccount_execution_failed",
+   "attributes": [
+    {
+     "key": "account",
+     "value": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+     "index": true
+    },
+    {
+     "key": "lane",
+     "value": "evm",
+     "index": true
+    },
+    {
+     "key": "nonce",
+     "value": "1",
+     "index": true
+    },
+    {
+     "key": "reason",
+     "value": "a linked key with a spending rule may call 0x97143B771D34ddb9130b807b135Ae675A5a963CA with data only if the rule lists the call in allowed_evm_calls (or lists the token as \"erc20/0x97143B771D34ddb9130b807b135Ae675A5a963CA\" for a token transfer or approval): authenticator not permitted for this action",
+     "index": true
+    },
+    {
+     "key": "msg_index",
+     "value": "0",
+     "index": true
+    }
+   ]
+  }
+ ]
+}

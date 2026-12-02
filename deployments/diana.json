@@ -1,0 +1,14 @@
+{
+  "chainId": "qorechain-diana",
+  "treasury": "0xeeea8b99f77e8c516dad68e352db522486516ae6",
+  "owner": {
+    "native": "qor1rysc5egfkdpg2uhta4nqrwew6ljk6yshzvzy3q",
+    "evm": "0x19218A6509b3428572Ebed6601bB2ed7e56D1217"
+  },
+  "agentAccount": {
+    "native": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+    "evm": "0x4885c4aC127C2158e14D8c6eb7231f8C400E67C4"
+  },
+  "deployTx": "0x7f29f8a25ef64133dd6fb37de2f11c8c8f56d63046d4d7d547bcaffd877870ab",
+  "codeBytes": 8474
+}

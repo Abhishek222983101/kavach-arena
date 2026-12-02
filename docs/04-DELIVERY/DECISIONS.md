@@ -26,3 +26,14 @@ last_updated: 2026-12-02
 | D-S4 | **A QoreSign message signature verifies under on-chain `pqcVerify`** when the contract rebuilds `"qorechain-msg-v1|qorechain-diana|" ‖ data`; one flipped bit gives false. So mandates are signed with `signMessage` (hybrid) and verified both off chain and in `setMandate`. QoreX `signArbitrary` produces the same format (browser test in P7) | evidence `s4-signature-format` |
 | D-S5 | **A K1 window refusal happens at broadcast: no transaction hash exists.** The node returns "the window does not list 0x… as an allowed recipient". Evidence for K1 attacks = the node's error text + the window counters (`used_txs` unchanged). The SDK's `classifyEvmWindowRejection` mislabels this as `exhausted`: classify by message text. A K1 call to the allowed target that the treasury then reverts **does** have a hash | `evidence/p1.json` s1b-* |
 | D-S6 | Hybrid transactions need about **400,000 gas** (200,000 fails "out of gas in WritePerByte"); a relayed ed25519-authorized call used about 268k gas. One K1 call to fUSD cost 25,500 uqor of window `maxValue` | fund tx retries; window record |
+
+## Build decisions (P2/P3, 2 Dec)
+| # | Decision | Why / evidence |
+|---|---|---|
+| D-B1 | Mandates are signed with QoreSign `signMessage` (hybrid) and the treasury rebuilds `"qorechain-msg-v1|qorechain-diana|" ‖ abi.encode(DOMAIN, chainid, treasury, action, nonce, deadline, payloadHash)` | D-S4; contract and library share `contracts/test/vectors/mandate.json` (both tests pass); live check `p2.3-live-signature` |
+| D-B2 | Replay protection = one sequential `ownerNonce` on the treasury (used by setMandate, revoke, freeze, unfreeze); the agent also keeps a highest-seen nonce store and checks the signature **before** the nonce so a forger cannot burn nonces | `KavachTreasury.sol`, `mandate.test.ts` |
+| D-B3 | The agent's ML-KEM key is derived with QoreSeal (`sealKeysFromSeed`) and registered on chain (re-registered once: replaced the first raw key) | QoreSeal `open()` needs a full SealKeyPair; tx `11BB5E094BDAEF4344F7C43F79D33468853094A145563971B43E7E69FFDC1513` |
+| D-B4 | fUSD has two forms: the AMM and faucet pay a **bank coin** (`erc20:0x…`); contracts need the **ERC-20** form. The owner converts with `MsgConvertCoin` (`/cosmos.evm.erc20.v1`, not in the SDK registry: encoded in `packages/core/src/erc20.ts`) | tx `3B622DE024A60B2689F6C74089465A4CCEA8AE20CCBCA8ACAA6E5752EAD2A1D0`; plain `fUSD.transfer` of a bank-only balance reverts |
+| D-B5 | Treasury holds fUSD only (30 fUSD, ERC-20 form); native QOR deposits are supported by `receive()` but not used | simplicity; AMM swaps were done by the owner (D-S3) |
+| D-B6 | Hybrid transactions use 400,000 gas, fee 41,000 uqor (0.1 gas price + 1000) | D-S6 |
+| D-B7 | `declaration: false` in the base tsconfig: packages are consumed as TypeScript source (viem types are not portable otherwise) | typecheck errors TS2742 |

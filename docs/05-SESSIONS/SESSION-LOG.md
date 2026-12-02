@@ -6,6 +6,13 @@ last_updated:
 
 # SESSION-LOG
 
+## 2026-12-02 · P1 to P3
+- P1: keys, funding, PQC + KEM registered; spikes D-S1..D-S6 (K2 link works; failures hide in code-0 txs; window refusals have no tx hash; QoreSign signatures verify under pqcVerify; owner swaps for fUSD).
+- P2: `KavachTreasury` (97.9% coverage, 4 invariants) deployed and funded; agent window + K2 rule live; real-signature test passed on chain.
+- P3: `@kavach/guard` (36 tests): mandates, classifier, receipts, link; Solidity/TS golden vector.
+- Behind schedule: P1 checkpoint was 10:00 IST, finished ~18:00 (setup, docs and research took the day). Next: P4 agent, P5 backend; apply cut lines.
+
+
 ## 2026-12-02 · P0 setup
 - Monorepo, NiryatIQ shell copied (header/footer/metadata/landing placeholder for Kavach), Foundry, CI green, Neon + Vercel + GitHub (private) created, MIT licence, `.env.example`, Groq keys in `.secrets/`.
 - Found: the window limits = tx/value/duration/target (D11); agent uses K1 inside its window + K2 linked key.

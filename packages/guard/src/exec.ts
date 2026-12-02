@@ -1,0 +1,76 @@
+// P3.4: K2 authorizations (relayed MsgExecuteEVM) and the classifier that turns any chain outcome into a stable verdict.
+import { ed25519 } from "@noble/curves/ed25519.js";
+import { executeEvmMsg, evmAuthSignBytesV2, evmAuthSignBytes, resolveEvmAuthDigestVersion, fetchAuthNonce } from "@qorechain/sdk";
+import { toFunctionSelector, type Hex } from "viem";
+
+export type K2ExecArgs = { rest: string; chainId: string; relayer: string; account: string; k2Seed: Uint8Array; k2Pubkey: Uint8Array; to: string; data: Hex; value?: string; gasLimit?: bigint };
+/** Builds the relayer message for a K2-authorized EVM call. The nonce is K2's own counter (not the account's EVM nonce). */
+export async function buildK2Execute(a: K2ExecArgs) {
+  const nonce = (await fetchAuthNonce({ rest: a.rest, address: a.account, pubkey: a.k2Pubkey })).nonce;
+  const ver = await resolveEvmAuthDigestVersion({ rest: a.rest });
+  const gasLimit = a.gasLimit ?? 200000n;
+  const data = Uint8Array.from(Buffer.from(a.data.slice(2), "hex"));
+  const input = { chainId: a.chainId, account: a.account, pubkey: a.k2Pubkey, to: a.to, value: a.value ?? "0", data, nonce };
+  const digest = ver === "v2" ? evmAuthSignBytesV2({ ...input, gasLimit }) : evmAuthSignBytes(input);
+  const signature = ed25519.sign(digest, a.k2Seed);
+  return { nonce, msg: executeEvmMsg({ relayer: a.relayer, account: a.account, scheme: "ed25519", pubkey: a.k2Pubkey, signature, to: a.to, value: a.value ?? "0", data, gasLimit, nonce }) };
+}
+
+export type Layer = "none" | "permission" | "rule" | "window" | "treasury" | "nonce" | "chain" | "unknown";
+export type Classification = { ok: boolean; layer: Layer; code: string | null; reason: string };
+type Ev = { type: string; attributes: { key: string; value?: string }[] };
+export type OutcomeLike = { checkCode?: number; deliverCode?: number | null; code?: number; codespace?: string; log?: string; raw_log?: string; events?: Ev[] };
+
+const TREASURY_ERRORS = ["NotAgent", "NotInMandate", "OverPerPayment", "OverBudget", "OverDaily", "NotActive", "Expired", "BadSignature", "BadKey", "KeyStatus", "Frozen", "UnknownMandate", "ZeroAmount", "TransferFailed", "Reentrancy", "BadConfig"];
+const SELECTOR_TO_ERROR = new Map(TREASURY_ERRORS.map((n) => [toFunctionSelector(`${n}()`).toLowerCase(), n]));
+
+function treasuryErrorIn(text: string): string | null {
+  for (const n of TREASURY_ERRORS) if (text.includes(n)) return n;
+  for (const m of text.matchAll(/0x[0-9a-fA-F]{8}/g)) { const e = SELECTOR_TO_ERROR.get(m[0].toLowerCase()); if (e) return e; }
+  return null;
+}
+
+/** Order matters: broadcast check -> delivery code (code 0 is NOT proof of success, D-S2) -> failed-execution event -> window text. */
+export function classifyOutcome(o: OutcomeLike): Classification {
+  const check = o.checkCode ?? 0;
+  const code = o.deliverCode ?? o.code ?? 0;
+  const log = o.log ?? o.raw_log ?? "";
+  if (check !== 0) return { ok: false, layer: classifyWindowText(log).layer === "window" ? "window" : "chain", code: String(check), reason: log };
+  if (o.deliverCode === null) return { ok: false, layer: "chain", code: null, reason: "not included in a block yet" };
+  if (code !== 0) {
+    if (o.codespace === "abstractaccount") {
+      if (code === 10) return { ok: false, layer: "permission", code: "10", reason: log.replace(/^failed to execute message; message index: \d+: /, "") };
+      if (code === 5) return { ok: false, layer: "rule", code: "5", reason: log };
+      if (code === 11) return { ok: false, layer: "nonce", code: "11", reason: "stale authenticator nonce" };
+      return { ok: false, layer: "rule", code: String(code), reason: log };
+    }
+    return { ok: false, layer: "chain", code: String(code), reason: log };
+  }
+  const failed = (o.events ?? []).find((e) => e.type === "abstractaccount_execution_failed");
+  if (failed) {
+    const reason = failed.attributes.find((a) => a.key === "reason")?.value ?? "";
+    const tErr = treasuryErrorIn(reason);
+    if (tErr) return { ok: false, layer: "treasury", code: tErr, reason };
+    if (/allowed_evm_calls|spending rule|not permitted|limit/i.test(reason)) return { ok: false, layer: "rule", code: /limit/i.test(reason) && !/allowed_evm_calls/.test(reason) ? "limit" : "call-not-allowed", reason };
+    return { ok: false, layer: "unknown", code: null, reason };
+  }
+  return { ok: true, layer: "none", code: null, reason: "" };
+}
+
+/** Node-level refusals (no transaction exists): the EVM window text, D-S5. The SDK's own classifier mislabels the target case as "exhausted". */
+export function classifyWindowText(text: string): Classification {
+  if (/does not list .* as an allowed recipient/i.test(text)) return { ok: false, layer: "window", code: "window-target", reason: text };
+  if (/exhaust|no (transactions|value) left|used up/i.test(text) && /window/i.test(text)) return { ok: false, layer: "window", code: "window-exhausted", reason: text };
+  if (/window/i.test(text) && /(expired|closed|no open)/i.test(text)) return { ok: false, layer: "window", code: "window-closed", reason: text };
+  if (/EVM authorisation window/i.test(text)) return { ok: false, layer: "window", code: "window-other", reason: text };
+  return { ok: false, layer: "unknown", code: null, reason: text };
+}
+/** A viem error from sending through K1: look at the whole cause chain for the node's text, then treasury revert data. */
+export function classifyViemError(e: any): Classification {
+  const parts: string[] = []; let c = e;
+  for (let i = 0; i < 6 && c; i++) { parts.push(String(c.details ?? ""), String(c.shortMessage ?? ""), String(c.message ?? ""), String(c.data ?? "")); c = c.cause; }
+  const text = parts.join(" | ");
+  const w = classifyWindowText(text); if (w.layer === "window") return { ...w, reason: String(e?.details ?? e?.shortMessage ?? text).slice(0, 400) };
+  const t = treasuryErrorIn(text); if (t) return { ok: false, layer: "treasury", code: t, reason: text.slice(0, 300) };
+  return { ok: false, layer: "unknown", code: null, reason: text.slice(0, 300) };
+}
