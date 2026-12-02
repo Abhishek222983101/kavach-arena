@@ -23,10 +23,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   cacheComponents: true,
   partialPrefetching: true,
   transpilePackages: ["@kavach/core", "@kavach/guard", "@kavach/agent", "@kavach/db"],
-  serverExternalPackages: ["@qorechain/sdk", "@qorechain/evm", "@qorechain/qoresign", "@qorechain/qoreseal", "@qorechain/pqc", "viem", "@noble/post-quantum", "@noble/curves", "@noble/hashes", "@neondatabase/serverless"],
+  // Everything is bundled: the Lambda runtime cannot require() the ESM-only @noble packages that @cosmjs pulls in.
+  serverExternalPackages: [],
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
   async headers() {
     return [

@@ -1,0 +1,20 @@
+name: sentinel
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+concurrency: { group: sentinel, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: POST /api/cron/sentinel
+        env:
+          URL: ${{ secrets.KAVACH_URL }}
+          SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$URL" && test -n "$SECRET"
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST -H "authorization: Bearer $SECRET" "$URL/api/cron/sentinel" --max-time 120)
+          cat out.json; echo
+          test "$code" -ge 200 && test "$code" -lt 300

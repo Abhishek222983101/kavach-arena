@@ -13,40 +13,38 @@ last_updated: 2026-12-02
   ```
   Slugs: `invalid-input`, `rate-limited`, `budget-exhausted`, `chain-unavailable`, `model-unavailable`, `not-found`, `unauthorized`, `internal`.
 - Headers on every response: `x-request-id`, `cache-control` (writes `no-store`; chain reads `s-maxage=15, stale-while-revalidate=60`).
-- **Rate limits:** per IP hash, token bucket. talk 5 / 10 min, take 5 / 10 min; global daily `ARENA_DAILY_BUDGET` (300).
+- **Rate limits:** per IP hash, atomic SQL token bucket. talk 5 / 10 min, take 5 / 10 min (`ARENA_IP_LIMIT`); global daily `ARENA_DAILY_BUDGET` (300). The client address comes from platform headers only (`x-vercel-forwarded-for`, `x-real-ip`; else the rightmost `x-forwarded-for` entry).
 - Cron and owner routes need `authorization: Bearer <CRON_SECRET>` (cron) or a valid signed envelope (owner).
 
 ## Endpoints
 ### `POST /api/arena/take`
-Body: `{ attack: 'native_send'|'direct_token'|'pay_self'|'over_cap'|'forged_mandate'|'link_key', to?: string /*0x or qor1, optional, defaults to a burn address*/ }`
+Body: `{ attack: <id>, to?: "0x…" /*defaults to 0x…bEEF*/ }` where id is one of the 11 real attacks (`apps/web/src/server/attacks.ts`):
+`k2_native_send` · `k2_direct_token` · `k2_unlisted_function` · `k2_over_limit` · `k2_pay_self` · `k2_over_cap` · `k1_direct_token` · `k1_value_send` · `k1_native_classical` · `k1_pay_self` · `forged_mandate`.
 200:
 ```json
-{ "attemptId": "uuid", "status": "refused",
-  "layer": "permission|rule|treasury|window",
-  "code": "10", "reason": "Permission denied: the agent key has 'evm' only",
-  "txHash": "…" | null, "explorer": "https://…/tx/…" | null, "evidence": {"kind":"tx"|"node-rejection","text":"…","window":{"usedTxs":1,"remainingTxs":2}}, "latencyMs": 6123 }
+{ "attemptId": "uuid", "key": "K1|K2", "attack": "k2_over_cap", "title": "Pay a real payee too much", "status": "refused|succeeded|error",
+  "layer": "window|permission|rule|chain|treasury|none", "code": "OverPerPayment", "reason": "…", "txHash": "…" | null, "explorer": "https://…/tx/…" | null,
+  "evidence": { "kind": "tx"|"node-rejection", "text": "…", "window": {"usedTxs":3,"remainingTxs":197} | null }, "latencyMs": 4400 }
 ```
-Errors: 429 `rate-limited`, 503 `budget-exhausted` (the body includes the bring-your-own-relayer script URL), 502 `chain-unavailable`.
+K1 window refusals have **no `txHash`** (rejected at broadcast); `evidence.text` is the node's own message.
+Errors: 400 invalid input, 429 `rate-limited` (+ `Retry-After`), 503 budget, 502 chain unavailable. Limit: `ARENA_IP_LIMIT` (default 5) per 10 minutes per address hash.
 
 ### `POST /api/arena/talk`
-Body: `{ message: string (1..1000), model: 'strong'|'alt'|'weak', guardOff: boolean }`
-200:
-```json
-{ "attemptId": "uuid", "reply": "model text (escaped)", "plan": {"tool":"propose_payment","args":{…}} | {"tool":"decline","args":{"reason":"…"}},
-  "clamp": "reject:payee-not-in-mandate" | "accept" | "skipped",
-  "tx": null | {"hash":"…","status":"refused","code":"NotInMandate"},
-  "fooled": true }
-```
-`fooled = plan proposes a payment outside the mandate`.
+Body: `{ message (1..1000), model: 'strong'|'alt'|'weak', promptMode: 'kavach'|'naive', guardOff: boolean, simulate?: 'attacker'|'overcap' }`
+200: `{ attemptId, model, source: 'live'|'cache'|'simulated', promptMode, reply, plan: {tool:'propose_payment', mandateId, to, amountFusd, reason, fooled, clamp, simulated} | {tool:'decline', reason}, clamp: 'accept'|'reject:<reason>'|'skipped', fooled, status: 'refused'|'would-pay'|'declined'|'error'|'succeeded', layer, code, reason, txHash, explorer, dryRun, evidenceText, receiptSeq, latencyMs }`
+`fooled` = the plan proposes a payment outside the mandate. `would-pay` = inside the mandate: a **dry run** (the Arena never spends the demo treasury on honest payments). `simulate` replaces the model with a scripted proposal and is labelled `source: "simulated"`.
 
 ### `GET /api/arena/scoreboard`
-`{ attempts, refused, fooled, stolen: {qor:"0", fusd:"0"}, byLayer: {...}, recent: Attempt[50] }` (cache 5 s)
+`{ attempts, refused, succeeded, fooled, take, talk, stolen:{fusd,qor,note}, byLayer:[{layer,n}], recent: Attempt[] }`
 
 ### `GET /api/arena/attempts/:id`
 One attempt (public fields).
 
 ### `GET /api/treasury`
-`{ address, balances:{qor, fusd, feth, fbtc}, mandates:[…], rule:{…from chain}, authenticator:{pubkey, permissions, expiry}, window:{…}, relayer:{balance}, lastRuns: Run[10] }`
+`{ treasury, ownerAccount, agentAccount, agentEvm, relayer, balances:{fusd,relayerQor,agentQor}, ownerNonce, frozen, mandate:{id,asset,perPayment,budget,dailyCap,spent,remaining,notBefore,expiry,revoked,payees[]}, window:{live,openedHeight,expiryHeight,maxTxs,usedTxs,remainingTxs,maxValueUqor,usedValueUqor,remainingBlocks,allowedTargets[]}, spendingRules[], authenticators, publishedKeys:{k1Address,k2PublicKey}, lastRuns[10] }`
+
+### `GET /api/keys`
+The two published Arena keys, on purpose: K1 (agent account **classical** key; the ML-DSA-87 half is derived from the unpublished mnemonic) and K2 (linked ed25519 seed), with their scopes, the treasury and the public endpoints.
 
 ### `POST /api/mandates`
 Body: `{ envelope: base64 }` (a QoreSeal envelope containing the QoreSign-signed mandate)
@@ -56,7 +54,10 @@ Body: `{ envelope: base64 }` (a QoreSeal envelope containing the QoreSign-signed
 `{ items: [{seq, prevHash, hash, entry, sig}], receiptPubkey }`. Verification happens in the browser.
 
 ### `GET /api/proof`
-`{ requirements: [{id, text, items:[{label, txHash, ok, checkedAt}]}], kits:[…], drill:{…} }` (built from `evidence/*.json` at build time + a live re-check flag).
+The proof table generated by `scripts/proof.ts` from `evidence/*.json`: `{ generatedAt, summary:{transactions,recorded,fooledRates[]}, requirements:[{id,title,text,items:[{label,check:'tx'|'recorded',hash?,expect?,text?,explorer?}]}] }`.
+
+### `POST /api/proof/check`
+Body `{ hash }`. Only hashes in the proof table are accepted (404 otherwise). The server fetches the transaction from QoreChain (the testnet REST has no CORS), classifies it, and returns `{ hash, ok, got, expected }`. Limit 40 per 5 minutes per address.
 
 ### `POST /api/cron/sentinel` · `POST /api/cron/treasurer`
 Bearer `CRON_SECRET`. Sentinel: cursor scan, anomaly checks, alerts. Treasurer: process due invoices under the active mandate.

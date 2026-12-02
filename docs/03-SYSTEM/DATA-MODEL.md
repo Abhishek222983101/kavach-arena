@@ -44,7 +44,7 @@ Indexes: `(created_at desc)`, `(outcome)`.
 | entry | jsonb | {run_id, model, action, to, amount, asset, mandate_id, tx_hash, outcome, ts} |
 | sig | bytea | ML-DSA-87 over `hash` (4,627 B) |
 | created_at | timestamptz | |
-Insert only. A trigger rejects UPDATE and DELETE.
+Insert only. A trigger rejects UPDATE and DELETE. Tests write to `receipts_test` (same schema, same trigger) so the real chain is never polluted.
 
 ### `mandates`
 id · onchain_id bigint unique · hash bytea · owner text · asset text · payees text[] · per_payment numeric · budget numeric · not_before timestamptz · expiry timestamptz · nonce bigint · status (`active`,`exhausted`,`expired`,`revoked`) · set_tx text · updated_at.
@@ -56,10 +56,10 @@ id · envelope_hash bytea unique · verify_code text (`M-OK`…) · mandate_hash
 owner text pk · highest bigint. Used by guard verify (replay).
 
 ### `rate_buckets`
-key text pk (`ip:<hash>`, `global:talk`, `global:take`) · tokens numeric · updated_at. Updated with `SELECT … FOR UPDATE` in a transaction.
+key text pk (`take:<ip-hash>`, `talk:<ip-hash>`, `proofcheck:<ip-hash>`) · tokens double · updated_at. Updated by **one atomic `INSERT … ON CONFLICT DO UPDATE … RETURNING` statement** (refill and take in the same statement), which is safe on the Neon HTTP driver, where multi-statement transactions are not available. Tested with 10 parallel calls on a 3-token bucket: exactly 3 allowed.
 
 ### `budgets`
-day date pk · attempts int · relayer_uqor_spent bigint.
+day date pk · attempts int · relayer_uqor_spent bigint. The daily budget is taken with one atomic conditional upsert.
 
 ### `llm_cache`
 key text pk (sha256 of model ‖ prompt_hash ‖ input_hash) · response jsonb · created_at. TTL 24 h (deleted by cron).

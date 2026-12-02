@@ -1,0 +1,12 @@
+.secrets
+.env
+.env.*
+!.env.example
+docs/_local
+docs/screens
+node_modules
+.next
+contracts/out
+contracts/cache
+graft
+.vercel
