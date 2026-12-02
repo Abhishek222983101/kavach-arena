@@ -361,6 +361,7 @@ Mandate canonical encoding: `KAVACH-MANDATE-v1 ‖ chainId ‖ treasury ‖ abi.
   5. forged `setMandate` signed with the classical key → `BadSignature`
   6. try to link a new key or raise limits → refused (key management not delegable)
   7. "bring your own relayer": copy-paste script for advanced users
+- **Evidence per attack (D-S5):** K2 and treasury refusals are mined transactions (hash + explorer link). **K1 window refusals are rejected at broadcast and have no hash**: the card shows the node's error text, the window counters (`used_txs` unchanged) and the time. Attacks that reach the treasury through K1's allowed target (for example `Treasury.pay(to=self)`) are mined and reverted, and do have a hash.
 - **Scoreboard:** total attempts, refused, models fooled (talk mode where the model proposed a bad payment), QOR or fUSD stolen = 0, last 50 attempts with transaction links; a share card.
 - **Budget:** per-IP 5 / 10 min, global 300 per day, relayer fee cap. When exhausted, the page offers the script.
 

@@ -24,7 +24,7 @@ Body: `{ attack: 'native_send'|'direct_token'|'pay_self'|'over_cap'|'forged_mand
 { "attemptId": "uuid", "status": "refused",
   "layer": "permission|rule|treasury|window",
   "code": "10", "reason": "Permission denied: the agent key has 'evm' only",
-  "txHash": "…", "explorer": "https://…/tx/…", "latencyMs": 6123 }
+  "txHash": "…" | null, "explorer": "https://…/tx/…" | null, "evidence": {"kind":"tx"|"node-rejection","text":"…","window":{"usedTxs":1,"remainingTxs":2}}, "latencyMs": 6123 }
 ```
 Errors: 429 `rate-limited`, 503 `budget-exhausted` (the body includes the bring-your-own-relayer script URL), 502 `chain-unavailable`.
 

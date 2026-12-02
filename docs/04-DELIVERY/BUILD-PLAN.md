@@ -60,13 +60,13 @@ Architecture: §6, §7, §19.
   - `.github/workflows/ci.yml`: install, typecheck, lint, vitest (dot), forge test, web build.
   - Acceptance: green on first push.
 
-## P1: Chain spikes and accounts (75 min) ★★★★★ 🧪
+## P1: Chain spikes and accounts (75 min) ★★★★★ ✅ 2 Dec (D-S1…D-S6; evidence/p1.json)
 Architecture: §1, §11, INTEGRATIONS.md. **Every result goes into DECISIONS.md or OPEN-QUESTIONS.md with a transaction hash.** Run with `NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"`.
 
-- [ ] **P1.1 Keys.**
+- [x] **P1.1 Keys.**
   - `scripts/keys-new.ts` creates **owner** (hybrid), **agent account A** (hybrid; its secp256k1 half = **K1**, published; its ML-DSA half stays with the owner scripts), **K2** (ed25519 linked key, published), **relayer** (hybrid), **receipt key** (ML-DSA-87 only), **agent KEM** (ML-KEM-1024).
   - Write them to `.secrets/*.json` (0600) and print **addresses only**.
-- [ ] **P1.2 Funding.** Ask the owner for one consolidated transfer from the main wallet. Budget: `docs/_local/LOCAL-NOTES.md` §Funds (600 QOR already at the funder account). Then `scripts/fund.ts` distributes from the Kavach funder:
+- [x] **P1.2 Funding.** Ask the owner for one consolidated transfer from the main wallet. Budget: `docs/_local/LOCAL-NOTES.md` §Funds (600 QOR already at the funder account). Then `scripts/fund.ts` distributes from the Kavach funder:
   | Account | QOR |
   |---|---|
   | owner | 150 |
@@ -76,21 +76,21 @@ Architecture: §1, §11, INTEGRATIONS.md. **Every result goes into DECISIONS.md 
   | reserve at funder | 159 |
 
   Get fUSD from the fest faucet for the owner (dashboard: owner to do, or the faucet API if one exists 🧪).
-- [ ] **P1.3 Register keys.** PQC key (proof of possession) for owner, agent account and relayer; KEM key for the agent account (`msg.pqc.registerKemKey`, ML-KEM-1024). Evidence: 4 transactions.
-- [ ] **P1.4 Spike S1, link + rule.**
+- [x] **P1.3 Register keys.** PQC key (proof of possession) for owner, agent account and relayer; KEM key for the agent account (`msg.pqc.registerKemKey`, ML-KEM-1024). Evidence: 4 transactions.
+- [x] **P1.4 Spike S1, link + rule.**
   - Agent account A (hybrid; its classical key = **K1**). Owner script holds A's keys and links a separate ed25519 key **K2** to A with `permissions:['evm']`, `expiryUnix = now + 26h`, possession proof from `signAuthenticatorLinkEd25519`.
   - Spending rule: `{id:'agent', enabled:true, per_tx_limit:'1', daily_limit:'1', allowed_denoms:['uqor'], allowed_evm_calls:[<placeholder target>]}` (rule shape from docs; adjust after the treasury exists).
   - Check the possession proof with `signAuthenticatorLinkSecp256k1`.
   - Acceptance: `GET /qorechain/abstractaccount/v1/accounts/{agentAcct}` shows `authenticators_count 1`.
-- [ ] **P1.4b Spike S1b, scoped window.** `openEvmWindowMsg({sender: A, blocks: 600, maxTxs: 3, maxValue: '2000000', allowedTargets:[<dummy contract>]})` signed hybrid by A. Then K1 sends: one call to the target (expect OK), one to another address (expect window rejection; record `classifyEvmWindowRejection` output). Read `/qorechain/pqc/v1/evm_window/{A}`.
-- [ ] **P1.5 Spike S2, execute via relayer.**
+- [x] **P1.4b Spike S1b, scoped window.** `openEvmWindowMsg({sender: A, blocks: 600, maxTxs: 3, maxValue: '2000000', allowedTargets:[<dummy contract>]})` signed hybrid by A. Then K1 sends: one call to the target (expect OK), one to another address (expect window rejection; record `classifyEvmWindowRejection` output). Read `/qorechain/pqc/v1/evm_window/{A}`.
+- [x] **P1.5 Spike S2, execute via relayer.**
   - Build `executeEvmMsg` (nonce from `auth_nonce`) for a harmless call (`eth` call to a view through a dummy contract, or a 0-value transfer to self).
   - The relayer broadcasts it. Record whether a failure appears as `abstractaccount_execution_failed` inside code 0.
   - Then try `executeCosmosMsg` (native send) → expect **code 10**. Record both transactions.
-- [ ] **P1.6 Spike S3, AMM permission.** Can a key with `amm` permission swap through any delegable path?
+- [x] **P1.6 Spike S3, AMM permission.** Can a key with `amm` permission swap through any delegable path?
   - If yes, note how.
   - If not, DECISION: the owner performs one swap (`msg.amm.swapExactIn`, fUSD↔QOR) for the AMM feature; the agent doesn't swap.
-- [ ] **P1.7 Spike S4, signature formats.**
+- [x] **P1.7 Spike S4, signature formats.**
   - (a) QoreSign ML-DSA-87 message signature over bytes B; does `pqcVerify(B, sig, pk)` accept it (eth_call to `0x…0a01`)?
   - (b) Does QoreX `signArbitrary` produce an ML-DSA-87 signature we can verify the same way?
   - Write the results to DECISIONS (D-S4) and pick the mandate signing path.

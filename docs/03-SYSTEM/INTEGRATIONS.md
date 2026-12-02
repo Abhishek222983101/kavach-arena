@@ -28,6 +28,7 @@ last_updated: 2026-12-02
 | Revoke | `revokeAuthenticatorMsg` | owner root key only |
 | Windows | `openEvmWindowMsg({sender, blocks ≤17280, maxTxs ≤1000, maxValue (uqor incl. fees), nativeOnly?, allowedTargets? ≤16} & {validators?, stakingValidators?, ibcReceivers?})`; `classifyEvmWindowRejection` from `@qorechain/evm/window` | `allowedTargets` refuses contract creation: deploy from the owner with an unscoped window first |
 | AMM | `msg.amm.swapExactIn` | owner swap fUSD↔QOR (P1.6 decides) |
+| Classify (D-S2/D-S5/D-S6) | code 10 `abstractaccount` · event `abstractaccount_execution_failed` (read `reason`) · window text "does not list … as an allowed recipient" (SDK classifier mislabels it) · treasury revert selector. Hybrid tx gas ≈ 400k | spikes |
 | Execution result | event `abstractaccount_execution_failed` (attr `account`) or response `success=false` inside a code-0 transaction | always classify; never trust code 0 alone |
 
 ### REST reads

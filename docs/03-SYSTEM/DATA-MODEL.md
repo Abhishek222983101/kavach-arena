@@ -25,7 +25,8 @@ last_updated: 2026-12-02
 | status | text check in ('queued','relayed','refused','error','succeeded') | `succeeded` = P0 incident |
 | refusal_layer | text null | `model`, `clamp`, `rule`, `permission`, `treasury`, `window` |
 | refusal_code | text null | e.g. `10`, `5`, `NotInMandate` |
-| tx_hash | text null | |
+| tx_hash | text null | null for K1 window refusals (rejected at broadcast) |
+| evidence_text | text null | node error text when there is no hash |
 | ip_hash | text | sha256(ip ‖ IP_HASH_SALT) |
 | latency_ms | int | |
 Indexes: `(created_at desc)`, `(status)`, `(ip_hash, created_at)`.
