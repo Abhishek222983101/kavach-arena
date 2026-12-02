@@ -1,0 +1,141 @@
+{
+  "fund-owner": {
+    "to": "qor1rysc5egfkdpg2uhta4nqrwew6ljk6yshzvzy3q",
+    "uqor": "150000000",
+    "hash": "9DDDDB83C08E5AB9661DB6A9A4539299B989BE9EA5B7A3987EF44A15C8E8A235",
+    "code": 0,
+    "proves": "funding of owner",
+    "at": "2026-12-02T12:21:07.869Z"
+  },
+  "fund-agent": {
+    "to": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+    "uqor": "60000000",
+    "hash": "3731871C8742A01376656CF61F32032140B68EAA4DF1A3915DC0CF9134A3A70A",
+    "code": 0,
+    "proves": "funding of agent",
+    "at": "2026-12-02T12:21:12.039Z"
+  },
+  "fund-relayer": {
+    "to": "qor1tqutc9dd3me4ugjynkhu6t52v6t8zk7dy5g0ms",
+    "uqor": "120000000",
+    "hash": "588715D8C6DE55DA044F5B602560632D81B9728A71EC603B8857901ABA14B660",
+    "code": 0,
+    "proves": "funding of relayer",
+    "at": "2026-12-02T12:21:14.505Z"
+  },
+  "pqc-owner": {
+    "account": "qor1rysc5egfkdpg2uhta4nqrwew6ljk6yshzvzy3q",
+    "hash": "4E5BCB1242516B5F735F9EA338C488E574923E484F9C72224D4BC9A92A104BF1",
+    "code": 0,
+    "found": true,
+    "possessionProven": true,
+    "proves": "ML-DSA-87 key of owner registered with proof of possession",
+    "at": "2026-12-02T12:21:34.905Z"
+  },
+  "pqc-agent": {
+    "account": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+    "hash": "C506BE0648A7C1C042F668B4A1AD05EEF6685165BD95CFF08780AD714191AFD2",
+    "code": 0,
+    "found": true,
+    "possessionProven": true,
+    "proves": "ML-DSA-87 key of agent registered with proof of possession",
+    "at": "2026-12-02T12:21:39.339Z"
+  },
+  "pqc-relayer": {
+    "account": "qor1tqutc9dd3me4ugjynkhu6t52v6t8zk7dy5g0ms",
+    "hash": "E5E7C1DBD9C44DA9EA739507F7F40C0980A127C9848CE1D51EE4787CF82C7B61",
+    "code": 0,
+    "found": true,
+    "possessionProven": true,
+    "proves": "ML-DSA-87 key of relayer registered with proof of possession",
+    "at": "2026-12-02T12:21:43.769Z"
+  },
+  "kem-agent": {
+    "account": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+    "hash": "74B0791D37455413ABE5A841FA0DB89F29F74E3D15F438E45329046049A4661D",
+    "code": 0,
+    "log": "",
+    "proves": "agent ML-KEM-1024 encryption key registered (owner orders are sealed to it)",
+    "at": "2026-12-02T12:21:48.055Z"
+  },
+  "s1-link-k2": {
+    "account": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+    "hash": "77559EDEC8DE4836E274523A2CE7C51B628136551CA1D71AC0AC69FD262BD235",
+    "code": 0,
+    "log": "",
+    "proves": "K2 (ed25519) linked to the agent account with permission evm and a spending rule allowing only fUSD.balanceOf",
+    "at": "2026-12-02T12:22:55.070Z"
+  },
+  "s2-k2-balanceOf-allowed": {
+    "hash": "44C5EEC7901727FF8C45BC288079CE3D4135704A7517E4B96DA57872CA94FE60",
+    "deliverCode": 0,
+    "codespace": "",
+    "log": "",
+    "executionFailedEvent": false,
+    "digest": "v2",
+    "nonce": "0",
+    "at": "2026-12-02T12:22:58.136Z"
+  },
+  "s2-k2-transfer-forbidden": {
+    "hash": "8244A0618C9AD6547218DAD0B5BE43AFD9CD39FA4FDEB63FCEDD4042330DA999",
+    "deliverCode": 0,
+    "codespace": "",
+    "log": "",
+    "executionFailedEvent": true,
+    "digest": "v2",
+    "nonce": "1",
+    "at": "2026-12-02T12:23:02.329Z"
+  },
+  "s2-k2-native-send-forbidden": {
+    "hash": "7F00C2C8767AA0C30E13EACBD1380956CEA203216AC8B0CC18C805CE40A84460",
+    "deliverCode": 10,
+    "codespace": "abstractaccount",
+    "log": "failed to execute message; message index: 0: linked key is not permitted to \"send\": authenticator not permitted for this action",
+    "failedEvent": false,
+    "proves": "K2 (permission evm only) cannot send native QOR",
+    "at": "2026-12-02T12:23:53.608Z"
+  },
+  "s1b-open-window": {
+    "hash": "9E5F14A1229431F66BB37228B374E8A5519CC884F9228F73E9E48A156C1A4E7C",
+    "deliverCode": 0,
+    "log": "",
+    "scope": {
+      "blocks": 600,
+      "maxTxs": 3,
+      "maxValueUqor": 2000000,
+      "allowedTargets": [
+        "0x97143B771D34ddb9130b807b135Ae675A5a963CA"
+      ]
+    },
+    "proves": "agent account A opened a scoped EVM window (target = fUSD only)",
+    "at": "2026-12-02T12:23:57.530Z"
+  },
+  "s1b-k1-allowed": {
+    "evmHash": "0xeed513a09910a4332c588fbbea65857c6461b6edaa7bdea2bcfa226863408535",
+    "status": "success",
+    "proves": "K1 can call the window's target",
+    "at": "2026-12-02T12:24:00.731Z"
+  },
+  "s1b-k1-forbidden": {
+    "refused": true,
+    "classification": "exhausted",
+    "message": "Missing or invalid parameters.\nDouble check you have provided the correct parameters.",
+    "proves": "K1 cannot call outside the window's targets",
+    "at": "2026-12-02T12:24:01.185Z"
+  },
+  "s4-signature-format": {
+    "messageSigningFormat": "ML-DSA-87.Sign(sk, 'qorechain-msg-v1|' + chainId + '|' || data)",
+    "onChainValid": true,
+    "onChainTamperedValid": false,
+    "proves": "a QoreSign message signature verifies under the on-chain pqcVerify precompile when the contract rebuilds the 'qorechain-msg-v1|chain|' prefix",
+    "at": "2026-12-02T12:26:03.585Z"
+  },
+  "s3-owner-swap-10qor": {
+    "hash": "9B59134CF5CFB5CCAD4408B02DE4D7D060937C00D3754DDA526345E99AEE33BA",
+    "code": 0,
+    "fusdBefore": "0",
+    "fusdAfter": "7608857",
+    "proves": "owner swapped QOR for fUSD on AMM pool 2 (AMM feature; funds the treasury with fUSD)",
+    "at": "2026-12-02T12:26:37.250Z"
+  }
+}
