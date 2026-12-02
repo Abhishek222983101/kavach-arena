@@ -17,6 +17,7 @@
     "@kavach/core": "workspace:*",
     "@kavach/db": "workspace:*",
     "@kavach/guard": "workspace:*",
+    "@kavach/mcp": "workspace:*",
     "@noble/curves": "^2.4.0",
     "@noble/hashes": "^2.4.0",
     "@noble/post-quantum": "^0.7.1",

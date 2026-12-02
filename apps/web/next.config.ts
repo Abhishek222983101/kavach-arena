@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   cacheComponents: true,
   partialPrefetching: true,
-  transpilePackages: ["@kavach/core", "@kavach/guard", "@kavach/agent", "@kavach/db"],
+  transpilePackages: ["@kavach/core", "@kavach/guard", "@kavach/agent", "@kavach/db", "@kavach/mcp"],
   // Everything is bundled: the Lambda runtime cannot require() the ESM-only @noble packages that @cosmjs pulls in.
   serverExternalPackages: [],
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
