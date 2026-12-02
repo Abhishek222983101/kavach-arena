@@ -1,3 +1,5 @@
+> A captioned 2-minute walkthrough of the live site is ready at `assets/demo.mp4` (made by `node tools/demo-video.mjs`, which performs real Arena attempts). Upload it, or record your own with the script below.
+
 # Video script (3:00 max). Record the screen at https://kavach-arena.vercel.app, light theme, 1080p.
 
 | Time | On screen | Say |
