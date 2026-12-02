@@ -10,10 +10,14 @@
     "test": "vitest run --reporter=dot --passWithNoTests"
   },
   "dependencies": {
+    "@kavach/agent": "workspace:*",
+    "@kavach/guard": "workspace:*",
     "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "^0.45.4"
   },
   "devDependencies": {
-    "drizzle-kit": "^0.31.11"
+    "@noble/post-quantum": "^0.7.1",
+    "drizzle-kit": "^0.31.11",
+    "vitest": "^5.1.2"
   }
 }

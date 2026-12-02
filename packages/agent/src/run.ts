@@ -1,10 +1,10 @@
 // P4.4: one agent run. observe -> plan (model) -> clamp (off-chain, optional) -> act (chain) -> signed receipt.
 import { sha256 } from "@noble/hashes/sha2.js";
 import { appendReceipt, type Receipt } from "@kavach/guard";
-import { MODELS, type Llm, type ModelKey } from "./llm.js";
-import { promptFor, userPrompt, type MandateView, type PromptMode } from "./prompt.js";
-import { parsePlan, clamp, isFooled, type Plan } from "./plan.js";
-import type { Executor, ExecResult, PayPath } from "./executor.js";
+import { MODELS, type Llm, type ModelKey } from "./llm";
+import { promptFor, userPrompt, type MandateView, type PromptMode } from "./prompt";
+import { parsePlan, clamp, isFooled, type Plan } from "./plan";
+import type { Executor, ExecResult, PayPath } from "./executor";
 
 export interface ReceiptStore { last(): Promise<Receipt | undefined> | Receipt | undefined; add(r: Receipt): Promise<void> | void }
 export class MemoryReceiptStore implements ReceiptStore { items: Receipt[] = []; last() { return this.items.at(-1); } add(r: Receipt) { this.items.push(r); } }

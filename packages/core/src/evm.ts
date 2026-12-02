@@ -2,8 +2,8 @@
 import { createPublicClient, createWalletClient, http, defineChain } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { openEvmWindowMsg, closeEvmWindowMsg } from "@qorechain/sdk";
-import { sendMsgs } from "./native.js";
-import { windowRecord, type Account } from "./chain.js";
+import { sendMsgs } from "./native";
+import { windowRecord, type Account } from "./chain";
 
 export const EVM_RPC = process.env.EVM_RPC_URL ?? "https://evm-testnet.qore.host";
 export const diana = defineChain({ id: 9800, name: "qorechain-diana", nativeCurrency: { name: "QOR", symbol: "QOR", decimals: 18 }, rpcUrls: { default: { http: [EVM_RPC] } } });

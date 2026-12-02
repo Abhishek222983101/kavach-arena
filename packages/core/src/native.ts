@@ -1,6 +1,6 @@
 // Native-lane transactions for unified (eth-native) accounts, built with the SDK's EthNativeSigner.
 import { EthNativeSigner, buildRegisterPqcKeyMsg, signProofOfPossession } from "@qorechain/sdk";
-import { REST, CHAIN_ID, getJson, pqcRecord, type Account } from "./chain.js";
+import { REST, CHAIN_ID, getJson, pqcRecord, type Account } from "./chain";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export const stdFee = (gas: number, uqor: number, granter?: string) => ({
@@ -24,7 +24,7 @@ async function broadcastViaTendermint(tx: Uint8Array) {
     log: String(x.log ?? j.error?.data ?? j.error?.message ?? "").slice(0, 400) };
 }
 
-export type Outcome = { hash?: string; checkCode: number; deliverCode?: number | null; codespace?: string; log: string; height?: string; gasUsed?: string; via?: string; events?: unknown };
+export type Outcome = { data?: string; hash?: string; checkCode: number; deliverCode?: number | null; codespace?: string; log: string; height?: string; gasUsed?: string; via?: string; events?: unknown };
 
 export async function broadcastRaw(tx: Uint8Array, { wait = true } = {}): Promise<Outcome> {
   let out: Outcome;
@@ -43,7 +43,7 @@ export async function broadcastRaw(tx: Uint8Array, { wait = true } = {}): Promis
     const t = await getJson(`/cosmos/tx/v1beta1/txs/${out.hash}`).catch(() => ({ status: 0, body: {} as any }));
     if (t.status === 200 && t.body.tx_response) {
       const x = t.body.tx_response;
-      return { ...out, deliverCode: x.code ?? 0, codespace: x.codespace, log: String(x.raw_log ?? "").slice(0, 400), height: x.height, gasUsed: x.gas_used, events: x.events };
+      return { ...out, deliverCode: x.code ?? 0, codespace: x.codespace, log: String(x.raw_log ?? "").slice(0, 400), height: x.height, gasUsed: x.gas_used, events: x.events, data: x.data };
     }
   }
   return { ...out, deliverCode: null, log: "not found after waiting" };

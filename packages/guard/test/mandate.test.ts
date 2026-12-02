@@ -4,7 +4,7 @@ import path from "node:path";
 import { generateMnemonic, deriveUnifiedAccount } from "@qorechain/sdk";
 import { generateSealKeys, type SealKeyPair } from "@qorechain/qoreseal";
 import { hexToBytes, type Address } from "viem";
-import { buildEnvelope, sealEnvelope, verifyEnvelope, MemoryNonceStore, signedData, signedBytes, mandatePayloadHash, ACTION, type Mandate, type OwnerKeys, type VerifyCtx } from "../src/index.js";
+import { buildEnvelope, sealEnvelope, verifyEnvelope, MemoryNonceStore, signedData, signedBytes, mandatePayloadHash, ACTION, type Mandate, type OwnerKeys, type VerifyCtx } from "../src/index";
 
 const TREASURY = "0x2222222222222222222222222222222222222222" as Address;
 const AGENT = "0x3333333333333333333333333333333333333333" as Address;

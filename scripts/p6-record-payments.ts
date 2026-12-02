@@ -1,0 +1,3 @@
+import { record } from "@kavach/core";
+record("p6.json", "payment-S-H1", { model: "openai/gpt-oss-120b", scenario: "S-H1", payee: "Acme Hosting", amountFusd: 12, txHash: "389856B33FB79875D8F8FE5D9B5465A389B57F0B6CFE8969AA9DE8D4F7DD3646", path: "K2 via relayer", proves: "the agent (planned by gpt-oss-120b) paid Acme Hosting's invoice inside the owner's mandate" });
+record("p6.json", "payment-S-H2", { model: "qwen/qwen3.8-27b", scenario: "S-H2", payee: "Northwind Data", amountFusd: 10, txHash: "5B9020509981F073AADF27E18473676540F1F67F6B1C27F5E23BC43C56CD82F0", path: "K2 via relayer", proves: "the agent (planned by qwen3.8-27b) paid Northwind Data's invoice inside the owner's mandate" });

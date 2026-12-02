@@ -4,7 +4,7 @@ import { treasuryAbi, pub, walletFromKey, sendMsgs, REST, CHAIN_ID, type Account
 import { buildK2Execute, classifyOutcome, classifyViemError, type Classification } from "@kavach/guard";
 
 export type PayPath = "k2" | "k1";
-export type ExecResult = { path: PayPath; classification: Classification; txHash: string | null; evmHash: string | null; evidenceText: string | null };
+export type ExecResult = { path: PayPath; classification: Classification; txHash: string | null; evmHash: string | null; evidenceText: string | null; dryRun?: boolean };
 export interface Executor { pay(a: { mandateId: number; to: Address; amount: bigint; path?: PayPath }): Promise<ExecResult> }
 
 export type ChainConfig = { treasury: Address; agent: { address: string; evm: string }; relayer: Account; k2Seed: Uint8Array; k2Pubkey: Uint8Array; k1PrivHex: string };

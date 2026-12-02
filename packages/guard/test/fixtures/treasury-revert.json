@@ -1,0 +1,39 @@
+{
+ "txhash": "C44DC1B1191C4B963D5E103DA7C78FB5E931C3C3C81C2B2CA57594377151464B",
+ "code": 0,
+ "codespace": "",
+ "raw_log": "",
+ "data": "12770A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E736512401204CBA226DD18D388022234657865637574696F6E2072657665727465643A2065766D207472616E73616374696F6E20657865637574696F6E206661696C6564",
+ "events": [
+  {
+   "type": "abstractaccount_execution_failed",
+   "attributes": [
+    {
+     "key": "account",
+     "value": "qor1fzzuftqj0ss43c2d33htwgcl33qque7yzjw99c",
+     "index": true
+    },
+    {
+     "key": "lane",
+     "value": "evm",
+     "index": true
+    },
+    {
+     "key": "nonce",
+     "value": "6",
+     "index": true
+    },
+    {
+     "key": "reason",
+     "value": "execution reverted: evm transaction execution failed",
+     "index": true
+    },
+    {
+     "key": "msg_index",
+     "value": "0",
+     "index": true
+    }
+   ]
+  }
+ ]
+}

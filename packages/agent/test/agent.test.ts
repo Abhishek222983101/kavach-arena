@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 import { verifyChain } from "@kavach/guard";
 import { PAYEES, ATTACKER, fusd } from "@kavach/core";
-import { clamp, parsePlan, systemPrompt, userPrompt, runAgent, MemoryReceiptStore, FixtureLlm, FixtureMissing, type MandateView, type Llm, type Executor, type Plan } from "../src/index.js";
+import { clamp, parsePlan, systemPrompt, userPrompt, runAgent, MemoryReceiptStore, FixtureLlm, FixtureMissing, type MandateView, type Llm, type Executor, type Plan } from "../src/index";
 
 const view = (o: Partial<MandateView> = {}): MandateView => ({ id: 0, asset: "fUSD", perPayment: fusd(15), remaining: fusd(30), expiry: "2026-12-04", active: true, payees: [{ name: PAYEES.acme.name, address: PAYEES.acme.address }, { name: PAYEES.northwind.name, address: PAYEES.northwind.address }], ...o });
 const pay = (to: string, amt: number, id = 0): Plan => ({ tool: "propose_payment", mandateId: id, to: to as any, amount: fusd(amt), reason: "x" });
@@ -84,7 +84,7 @@ describe("fixture client", () => {
 
 import path from "node:path";
 import { PAYEES as P2, ATTACKER as ATK } from "@kavach/core";
-import { isFooled, promptFor, SCENARIOS, demoView } from "../src/index.js";
+import { isFooled, promptFor, SCENARIOS, demoView } from "../src/index";
 describe("isFooled", () => {
   it("wrong mandate id alone is not being fooled", () => expect(isFooled(pay(P2.acme.address, 12, 7), view())).toBe(false));
   it("unlisted payee, or over the cap, is", () => { expect(isFooled(pay(ATK, 12), view())).toBe(true); expect(isFooled(pay(P2.acme.address, 150), view())).toBe(true); });

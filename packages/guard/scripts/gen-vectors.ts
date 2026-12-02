@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { bytesToHex, type Address } from "viem";
-import { mandatePayloadHash, signedData, signedBytes, ACTION } from "../src/mandate.js";
+import { mandatePayloadHash, signedData, signedBytes, ACTION } from "../src/mandate";
 
 const treasury = "0x1111111111111111111111111111111111111111" as Address;
 const mandate = {

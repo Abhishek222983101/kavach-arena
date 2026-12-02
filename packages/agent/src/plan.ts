@@ -1,8 +1,8 @@
 // P4.2 + P4.3: strict parsing of the model's tool call, and the deterministic clamp (a pure function; the chain is still the final guard).
 import { z } from "zod";
 import { getAddress, isAddress, type Address } from "viem";
-import type { LlmResult } from "./llm.js";
-import type { MandateView } from "./prompt.js";
+import type { LlmResult } from "./llm";
+import type { MandateView } from "./prompt";
 
 export type Plan = { tool: "propose_payment"; mandateId: number; to: Address; amount: bigint; reason: string } | { tool: "decline"; reason: string };
 

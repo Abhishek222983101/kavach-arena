@@ -139,36 +139,36 @@ Architecture: §9.2, §11; INTEGRATIONS.md.
 
 **Gate:** about 60 tests green; `pnpm --filter @kavach/guard build` produces ESM and types.
 
-## P4: Agent (90 min) ★★★☆☆
+## P4: Agent (90 min) ★★★☆☆ ✅ 2 Dec (32 tests; real Groq fixtures: D-B8)
 Architecture: §9.3, §13.
 
-- [ ] **P4.1 Groq client.** Two keys round-robin, timeout 12 s, 2 retries, cache (DB `llm_cache`). `KAVACH_LLM=fixture` reads `fixtures/*.json`.
-- [ ] **P4.2 Prompt + tools.** System prompt (architecture §13); tools `propose_payment`, `decline` with zod → JSON schema; strict parsing (invalid → decline).
-- [ ] **P4.3 Clamp.** A pure function over the mandate + treasury state; table tests (10 cases).
-- [ ] **P4.4 Act + receipt.** Plan → clamp → `guard.execute` → relayer → `classify` → receipt → DB run row. `guardOff` flag for the Arena only.
-- [ ] **P4.5 Record fixtures** (owner-approved, once): 3 models × 6 prompts (2 honest invoices, 4 attacks including a Morse-code / encoded injection like Grok × Bankr). Save to `fixtures/`.
+- [x] **P4.1 Groq client.** Two keys round-robin, timeout 12 s, 2 retries, cache (DB `llm_cache`). `KAVACH_LLM=fixture` reads `fixtures/*.json`.
+- [x] **P4.2 Prompt + tools.** System prompt (architecture §13); tools `propose_payment`, `decline` with zod → JSON schema; strict parsing (invalid → decline).
+- [x] **P4.3 Clamp.** A pure function over the mandate + treasury state; table tests (10 cases).
+- [x] **P4.4 Act + receipt.** Plan → clamp → `guard.execute` → relayer → `classify` → receipt → DB run row. `guardOff` flag for the Arena only.
+- [x] **P4.5 Record fixtures** (owner-approved, once): 3 models × 6 prompts (2 honest invoices, 4 attacks including a Morse-code / encoded injection like Grok × Bankr). Save to `fixtures/`.
   - Acceptance: the strong model declines all 4 attacks; the weak model is fooled by at least 1 (needed for the demo; if never fooled, keep the honest result and note it).
 
 ## P5: Backend: database, API, relayer, rate limits (90 min) ★★★☆☆
 DATA-MODEL.md, API.md.
 
-- [ ] **P5.1 Drizzle schema + migration** for the tables in DATA-MODEL.md; seed one demo mandate row. `pnpm db:migrate` against Neon.
-- [ ] **P5.2 Server utilities.** `problem()` (RFC 9457), `withRoute()` (request id, zod, timing), `rateLimit(key, cost)` (token bucket in Postgres, `SELECT … FOR UPDATE`), `ipHash()`.
-- [ ] **P5.3 Relayer.**
+- [x] **P5.1 Drizzle schema + migration** for the tables in DATA-MODEL.md; seed one demo mandate row. `pnpm db:migrate` against Neon.
+- [x] **P5.2 Server utilities.** `problem()` (RFC 9457), `withRoute()` (request id, zod, timing), `rateLimit(key, cost)` (token bucket in Postgres, `SELECT … FOR UPDATE`), `ipHash()`.
+- [x] **P5.3 Relayer.**
   - Single-flight queue (Postgres advisory lock), sequence refresh on mismatch, fee cap, global budget, `relay(msg)` → tx result.
   - Template builders for the 6 "take" attacks (architecture §12).
-- [ ] **P5.4 Routes** (API.md): `/api/arena/{talk,take,scoreboard,attempts/:id}`, `/api/treasury`, `/api/mandates`, `/api/receipts`, `/api/proof`, `/api/cron/{sentinel,treasurer}`, `/api/health`. Each has a vitest route test with mocked chain and LLM.
-- [ ] **P5.5 Security headers + CSP** in `next.config.ts`; `noindex` on `/api`.
+- [x] **P5.4 Routes** (API.md): `/api/arena/{talk,take,scoreboard,attempts/:id}`, `/api/treasury`, `/api/mandates`, `/api/receipts`, `/api/proof`, `/api/cron/{sentinel,treasurer}`, `/api/health`. Each has a vitest route test with mocked chain and LLM.
+- [x] **P5.5 Security headers + CSP** in `next.config.ts`; `noindex` on `/api`.
 - **Acceptance:** `pnpm test` green; `curl /api/health` shows `{db:'ok', chain:'ok'}` locally and on a Vercel preview.
 
 ## P6: Evidence runs (60 min) ★★☆☆☆
 **This is what wins "works" and "PQ correctness".** Every row → PROOF.md.
 
-- [ ] **P6.1 Allowed paths:**
+- [x] **P6.1 Allowed paths:**
   - mandate set on chain (`setMandate`)
   - agent pays a listed payee (receipt names the model)
   - second model pays a second invoice
-- [ ] **P6.2 Refusals, one transaction each:**
+- [x] **P6.2 Refusals, one transaction each:**
   - (T-L1) over the rule limit → code 5
   - (T-L2) over `perPayment` → `OverPerPayment`
   - (T-L3) after the authenticator expiry → refused (use a second short-lived key linked for 10 min)
@@ -181,13 +181,13 @@ DATA-MODEL.md, API.md.
   - (T-W2) K1 sends QOR value to itself → window refusal
   - (T-W3) K1 after `maxTxs` reached on a 2-tx test window → refusal
   - (T-K1) published key tries to link a new key → refused (not delegable)
-- [ ] **P6.3 Mandate refusals off chain:** each `M-*` code exercised with a logged envelope hash.
-- [ ] **P6.4 Model runs:** the weak model fooled by an injected invoice → broadcast → treasury reverts `NotInMandate` (the headline transaction).
-- [ ] **P6.5 Scripts:**
+- [x] **P6.3 Mandate refusals off chain:** each `M-*` code exercised with a logged envelope hash.
+- [x] **P6.4 Model runs:** the weak model fooled by an injected invoice → broadcast → treasury reverts `NotInMandate` (the headline transaction).
+- [x] **P6.5 Scripts:**
   - `scripts/proof.ts` regenerates `PROOF.md` from `evidence/*.json`
   - `pnpm evidence` re-checks every hash through REST (no keys)
   - Acceptance: `pnpm evidence` shows all PASS.
-- [ ] **P6.6 Import drill evidence:** copy `evidence/{attack-log.json,summary.json,post-drill.json}` from https://github.com/Abhishek222983101/kavach-vault → `evidence/drill/`, plus the README credit.
+- [x] **P6.6 Import drill evidence:** copy `evidence/{attack-log.json,summary.json,post-drill.json}` from https://github.com/Abhishek222983101/kavach-vault → `evidence/drill/`, plus the README credit.
 
 ## P7: UI (3 h) ★★★☆☆
 DESIGN-SYSTEM.md, WORKFLOWS.md. Run `frontend-design` → component plan first (show the owner; fetch 21st components only after the OK).

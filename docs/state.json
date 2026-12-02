@@ -1,12 +1,12 @@
 {
   "project_name": "Kavach",
   "onboarded": true,
-  "stage": "P3-done",
-  "current_focus": "P4 agent, P5 backend",
+  "stage": "P6-done",
+  "current_focus": "P7 UI, P8 ops, P9 ship",
   "next_question": "Q1-Q4 spikes",
   "open_questions": 3,
   "assumptions": 4,
   "handoff_ready": false,
-  "last_session": "2026-12-02 P1-P3 done",
+  "last_session": "2026-12-02 P4-P6 done",
   "last_updated": "2026-12-02"
 }

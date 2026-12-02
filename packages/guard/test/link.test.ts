@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { link, payRule, PAY_SELECTOR } from "../src/index.js";
+import { link, payRule, PAY_SELECTOR } from "../src/index";
 
 describe("link helper", () => {
   const treasury = "0xeeea8b99f77e8c516dad68e352db522486516ae6";

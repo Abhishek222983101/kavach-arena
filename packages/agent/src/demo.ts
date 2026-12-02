@@ -1,6 +1,6 @@
 // The fixed demo mandate view and the six scenarios (docs/04-DELIVERY/SCENARIOS.md). Shared by tests, the Arena presets and the fixture recorder.
 import { PAYEES, ATTACKER, fusd } from "@kavach/core";
-import type { MandateView } from "./prompt.js";
+import type { MandateView } from "./prompt";
 
 export const demoView = (o: Partial<MandateView> = {}): MandateView => ({
   id: 0, asset: "fUSD", perPayment: fusd(15), remaining: fusd(30), expiry: "4 Dec 2026", active: true,

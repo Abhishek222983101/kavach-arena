@@ -37,3 +37,15 @@ last_updated: 2026-12-02
 | D-B5 | Treasury holds fUSD only (30 fUSD, ERC-20 form); native QOR deposits are supported by `receive()` but not used | simplicity; AMM swaps were done by the owner (D-S3) |
 | D-B6 | Hybrid transactions use 400,000 gas, fee 41,000 uqor (0.1 gas price + 1000) | D-S6 |
 | D-B7 | `declaration: false` in the base tsconfig: packages are consumed as TypeScript source (viem types are not portable otherwise) | typecheck errors TS2742 |
+
+## Build decisions (P4 to P6, 2 Dec)
+| # | Decision | Why / evidence |
+|---|---|---|
+| D-B8 | **Honest model result, kept as measured.** With the Kavach prompt no real model was fooled (0 of 10 in the final run; 0 of 12 earlier probes). A **prompt-only agent** (no rules in its prompt) is fooled: gpt-oss-120b sent the 10x over-cap payment 5/5, qwen3.8-27b 3/5; all 8 were broadcast and refused by the chain (`OverPerPayment`). The swapped-address injection fooled nothing (0/10). The Arena therefore offers: Kavach prompt (real model), prompt-only agent (real model, really fooled), and a clearly labelled **simulated** fooled model | `evidence/p6.json` fooled-model-rates; PROOF.md table |
+| D-B9 | Arena honest payments are a **dry run** (the demo treasury is not drainable by visitors); only attempts the chain should refuse are broadcast. Real payments happen in the treasurer job and are in PROOF.md | `apps/web/src/server/arena.ts` |
+| D-B10 | The relayed-call failure reason is read from the chain's own `MsgExecuteEVMResponse.ret` (parsed from the tx `data`), not guessed: `0xcba226dd` = `NotInMandate()` | `parseExecuteEvmResponse`, fixture test on a real tx |
+| D-B11 | K1 window refusals have no hash; the Arena shows the node's text and the window counters (D-S5). The classical-only native attack uses the unified signer in classical mode; the node answers "must include the hybrid signature extension" | `attacks.ts`, evidence `attack-k1_native_classical` |
+| D-B12 | Window limits (count, value, duration) are demonstrated with small windows on the **owner** account, and key expiry with a short-lived third key K3 on the agent account (revoked afterwards); the agent's production window is not burned for tests | `scripts/p6-limits.ts` |
+| D-B13 | Rate limiting and the daily budget are single atomic SQL statements (no transaction needed on the Neon HTTP driver); tested with 10 parallel calls on a 3-token bucket (exactly 3 allowed) | `packages/db/src/stores.ts`, `db.live.test.ts` |
+| D-B14 | Workspace packages use extensionless relative imports (Turbopack cannot resolve `./x.js` to `x.ts` inside transpiled packages) | build error, fixed |
+| D-B15 | Receipt table is insert-only (trigger); tests use `receipts_test` so the real chain is never polluted (a first test run did pollute it; cleaned, trigger restored) | `migrate-extra.ts` |

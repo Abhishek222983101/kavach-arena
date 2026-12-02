@@ -6,6 +6,13 @@ last_updated:
 
 # SESSION-LOG
 
+## 2026-12-02 · P4 to P6
+- P4: agent (Groq, strict tools, clamp, K1/K2 executor, signed receipts); honest model findings: Kavach prompt 0/10 fooled, prompt-only agent fooled 8/10 on the over-cap request.
+- P5: Neon schema, atomic rate limiter, 11 routes, relayer + attack templates, headers; found and fixed a Turbopack import issue, a polluted receipts table (cleaned), a port clash with another local session.
+- P6: mandate on chain, two real payments, all attacks refused, limits and expiry proven, message codes, `pnpm evidence` 26/26.
+- Next: P7 UI (landing + Arena + Treasury + Proof), P8 deploy + cron, P9 ship.
+
+
 ## 2026-12-02 · P1 to P3
 - P1: keys, funding, PQC + KEM registered; spikes D-S1..D-S6 (K2 link works; failures hide in code-0 txs; window refusals have no tx hash; QoreSign signatures verify under pqcVerify; owner swaps for fUSD).
 - P2: `KavachTreasury` (97.9% coverage, 4 invariants) deployed and funded; agent window + K2 rule live; real-signature test passed on chain.

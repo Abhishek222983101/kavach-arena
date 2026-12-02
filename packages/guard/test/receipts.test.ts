@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
-import { appendReceipt, verifyChain, canonical, type Receipt } from "../src/index.js";
+import { appendReceipt, verifyChain, canonical, type Receipt } from "../src/index";
 
 const kp = ml_dsa87.keygen(new Uint8Array(32).fill(7));
 const chain = (): Receipt[] => {
