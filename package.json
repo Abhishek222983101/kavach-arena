@@ -12,6 +12,8 @@
     "proof": "tsx scripts/proof.ts",
     "evidence:go": "cd tools/verify-go && go run .",
     "fuzz": "tsx scripts/fuzz-attacks.ts",
+    "mutate": "node scripts/mutate.mjs",
+    "verify": "pnpm evidence && pnpm evidence:go",
     "renew-window": "tsx scripts/renew-window.ts"
   },
   "devDependencies": {

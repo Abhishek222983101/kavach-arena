@@ -1,0 +1,181 @@
+{
+  "total": 35,
+  "caught": 35,
+  "results": [
+    {
+      "mutant": "agent check removed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "freeze check removed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "unknown-mandate check removed (pay)",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "revoked check removed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "start time ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "expiry ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "zero amount allowed (pay)",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "zero amount allowed (deposit)",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "payee list ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "per-payment cap ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "per-payment cap off by one",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "budget ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "budget off by one",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "daily cap ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "daily cap not recorded",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "spent not recorded",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "owner key hash unchecked",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "deadline ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "length checks removed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "signature not verified",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "on-chain key status ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "nonce not advanced (replay)",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "chain id dropped from signed message",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "contract address dropped from signed message",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "reentrancy guard removed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "native transfer failure ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "token false return ignored",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "zero payee allowed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "empty payee list allowed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "payee list not capped",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "budget below per-payment allowed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "expiry before start allowed",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "revoke does nothing",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "freeze does nothing",
+      "caught": true,
+      "by": ""
+    },
+    {
+      "mutant": "unfreeze does nothing",
+      "caught": true,
+      "by": ""
+    }
+  ]
+}

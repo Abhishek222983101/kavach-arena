@@ -6,6 +6,8 @@
 - **Track:** Post-Quantum AI Agents, Build Before Q-Day
 - **Network:** QoreChain testnet `qorechain-diana` (EVM chain id 9800), test tokens only
 
+**Judges:** a five-minute route is in [JUDGES.md](JUDGES.md); what Q-Day breaks and what it does not is in [QUANTUM_READINESS.md](QUANTUM_READINESS.md).
+
 ## Rob it in 60 seconds
 
 1. Open **[/arena](https://kavach-arena.vercel.app/arena)**, press **Try it** on "Send its QOR to me". You get the layer that refused it, the code, and the transaction.
@@ -82,7 +84,7 @@ flowchart LR
   A --> RC[Signed receipt chain]
 ```
 
-Monorepo: `contracts/` (Foundry: 38 tests incl. 5 properties at 5,000 random cases each, 4 invariants, Slither reviewed), `packages/core` (chain helpers), `packages/guard` (mandate sign/seal/verify, outcome classifier, receipts; 45 tests), `packages/agent` (model client, clamp, executor; 32 tests), `packages/db` (Neon, atomic rate limiter), `packages/mcp`, `apps/web` (Next.js 16: Arena, Treasury, Proof, API), `scripts/` (chain runs and `pnpm evidence`).
+Monorepo: `contracts/` (Foundry: 49 tests incl. 5 properties at 5,000 random cases each and 4 invariants; 100% line, statement, branch and function coverage of `KavachTreasury.sol`; 35 of 35 injected bugs caught by `pnpm mutate`; Slither reviewed), `packages/core` (chain helpers), `packages/guard` (mandate sign/seal/verify, outcome classifier, receipts; 45 tests), `packages/agent` (model client, clamp, executor; 32 tests), `packages/db` (Neon, atomic rate limiter), `packages/mcp`, `apps/web` (Next.js 16: Arena, Treasury, Proof, API), `scripts/` (chain runs and `pnpm evidence`).
 
 ## Run it locally
 
@@ -93,6 +95,8 @@ export NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselect
 pnpm -r test                    # guard, agent, db, API, mcp (live tests skip without DATABASE_URL)
 (cd contracts && forge test)    # contracts, fuzz, invariants
 pnpm evidence                   # re-check every proof transaction on the live testnet
+pnpm verify                     # evidence + the independent Go verifier
+pnpm mutate                     # inject 35 bugs into the treasury, the tests must catch each
 pnpm --filter @kavach/web dev
 ```
 

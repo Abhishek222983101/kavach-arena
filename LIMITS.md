@@ -20,7 +20,7 @@ Written from what we observed on 2 Dec 2026. Anything not listed here is not cla
 - The window **count, value and duration** limits were shown on small windows of the owner account, and key expiry with a short-lived key (since revoked). The agent's production window was not used up for tests.
 
 ## Verification depth, stated plainly
-- Contract properties are **fuzzed** (5,000 random cases each) and invariant-tested, and Slither was run. They are **not** symbolic proofs: we tried Halmos, it could not run our test base, and we did not substitute claims for it. There is no mutation testing.
+- Contract properties are **fuzzed** (5,000 random cases each) and invariant-tested, and Slither was run. They are **not** symbolic proofs: we tried Halmos, it could not run our test base, and we did not substitute claims for it. Mutation testing (`pnpm mutate`) injects 35 single-line bugs into `KavachTreasury.sol` (removed checks, off-by-one caps, dropped chain id or contract address from the signed message, removed reentrancy guard and others) and the suite catches all 35. The first version of the harness mutated a doc comment instead of the code for two mutants; that was found and fixed, and the survivors were closed with new tests. 100% line, branch and function coverage is measured with `forge coverage --ir-minimum`. This shows the tests are sensitive to these bugs; it is not a proof that no bug exists.
 - `pnpm fuzz` simulates ~1,000 randomized attacks with `eth_call` (no gas). It shows the deployed contract refuses them; it is not the same as 1,000 broadcast transactions.
 
 ## Not claimed
